@@ -464,6 +464,8 @@ dl.lex>div.hi{outline:2px solid var(--ink)}
 dl.lex dt{font-weight:700}
 dl.lex dd{margin:4px 0 0;font-size:.92rem}
 /* Navigation mobile */
+.kidlock [data-act=child-exit]{display:none!important}
+
 .tablewrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
 table.via-mx th[scope="row"]{position:sticky;left:0;background:var(--surface);z-index:1}
 
@@ -1724,7 +1726,7 @@ function adminCard(){
     '<div class="toolbar"><button type="button" data-act="lib-export">Préparer la mise à jour</button><a class="btn ghost" href="https://github.com/ien2/jiminy/upload/main" target="_blank" rel="noopener">Ouvrir la page de dépôt GitHub</a></div>'+(UI.libMsg2?'<p class="small okline">'+esc(UI.libMsg2)+'</p>':'')+'</section>';
 }
 function viewReglages(){
-  return (S.admin?adminCard():'')+'<section class="card"><div class="toolbar" style="justify-content:space-between"><h2>Mes enfants</h2></div><p class="small muted">Prénom, année de naissance et couleur. Les conseils s\'adaptent à l\'âge.</p>'+kidRows()+'<div class="toolbar"><button type="button" class="ghost" data-act="add-kid">Ajouter un enfant</button></div></section>'+viewSauvegarde()+
+  return cloudCard()+(S.admin?adminCard():'')+'<section class="card"><div class="toolbar" style="justify-content:space-between"><h2>Mes enfants</h2></div><p class="small muted">Prénom, année de naissance et couleur. Les conseils s\'adaptent à l\'âge.</p>'+kidRows()+'<div class="toolbar"><button type="button" class="ghost" data-act="add-kid">Ajouter un enfant</button></div></section>'+viewSauvegarde()+
     '<p class="small" style="margin-top:8px"><label for="admin-mode"><input type="checkbox" id="admin-mode" data-act="admin-toggle"'+(S.admin?' checked':'')+'> Je gère ce site (mode administrateur de la bibliothèque)</label></p>';
 }
 function viewAccueil(){
@@ -2204,8 +2206,44 @@ document.addEventListener("submit", function(ev){
 });
 document.addEventListener("toggle", function(ev){ var d=ev.target; if(d && d.classList && d.classList.contains("filtbox")) UI.filtOpen=d.open; if(d && d.dataset && d.dataset.acc){ if(d.open) UI.accOpen=d.dataset.acc; else if(UI.accOpen===d.dataset.acc) UI.accOpen=""; } if(d && d.dataset && d.dataset.g){ UI.openG[d.dataset.g]=d.open; } }, true);
 document.getElementById("dlg").addEventListener("close", function(){ openId=null; });
+/* ============ Version privée (Cloudflare) : comptes et synchronisation ============ */
+var CLOUD={on:!!window.EC_PREMIUM, me:null, version:0, timer:null, state:"", err:""};
+var _saveLocal=save;
+save=function(){ _saveLocal(); if(CLOUD.on && CLOUD.me) cloudPush(); };
+function cloudFetch(path,opt){ return fetch(path,Object.assign({credentials:"same-origin",cache:"no-store",headers:{"Content-Type":"application/json"}},opt||{})).then(function(r){ if(r.status===401||r.status===403) throw new Error("auth"); return r.json().then(function(j){ j=j||{}; j._status=r.status; return j; }); }); }
+function applyRemote(j){ if(j && j.data){ S=Object.assign(blank(), j.data); CLOUD.version=j.version||0; try{ localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} } }
+function cloudStatus(){ var el=document.getElementById("cloudstate"); if(el) el.textContent=CLOUD.state; }
+function cloudPush(){
+  clearTimeout(CLOUD.timer); CLOUD.state="Enregistrement…"; cloudStatus();
+  CLOUD.timer=setTimeout(function(){
+    cloudFetch("/api/data",{method:"PUT",body:JSON.stringify({version:CLOUD.version,data:S})}).then(function(j){
+      if(j._status===409){ applyRemote(j); UI.msg="Des changements faits sur un autre appareil ont été repris : refaites votre dernière modification si elle n'apparaît pas."; CLOUD.state="Synchronisé"; render(); }
+      else if(j.version){ CLOUD.version=j.version; CLOUD.state="Synchronisé"; CLOUD.err=""; cloudStatus(); }
+      else { CLOUD.state="Non enregistré en ligne"; CLOUD.err=j.error||""; cloudStatus(); }
+    }).catch(function(){ CLOUD.state="Hors connexion : enregistré sur cet appareil"; cloudStatus(); });
+  },700);
+}
+function cloudBoot(){
+  var app=document.getElementById("app");
+  app.innerHTML='<main class="wrap"><section class="card"><p>Connexion à l\'espace de la famille…</p></section></main>';
+  cloudFetch("/api/me").then(function(me){ CLOUD.me=me; return cloudFetch("/api/data"); }).then(function(j){
+    if(j && j.data) applyRemote(j);
+    else if(CLOUD.me.role==="parent" && S.kids.length){ S.onboarded=true; cloudPush(); }
+    if(CLOUD.me.role==="enfant"){ document.body.classList.add("kidlock"); if(CLOUD.me.kid) UI.child=CLOUD.me.kid;
+      if(!j || !j.data || !kid(CLOUD.me.kid)){ app.innerHTML='<main class="wrap"><section class="card"><h2>Ton espace n\'est pas encore prêt</h2><p class="small">Demande à un parent d\'ouvrir Jiminy une première fois avec son compte.</p></section></main>'; return; }
+      S.onboarded=true; }
+    CLOUD.state="Synchronisé"; render();
+  }).catch(function(){
+    app.innerHTML='<main class="wrap"><section class="card"><h2>Accès réservé</h2><p class="small">Cet espace est réservé à la famille. <a href="/cdn-cgi/access/logout">Se reconnecter</a> avec une adresse autorisée, ou demandez l\'accès à un parent.</p></section></main>';
+  });
+  document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible" && CLOUD.me){ cloudFetch("/api/data").then(function(j){ if(j && j.version && j.version!==CLOUD.version){ applyRemote(j); render(); } }).catch(function(){}); } });
+}
+function cloudCard(){
+  if(!CLOUD.on||!CLOUD.me) return "";
+  return '<section class="card"><h2>Mon compte</h2><p class="small">Connecté avec <b>'+esc(CLOUD.me.email)+'</b> ('+(CLOUD.me.role==="parent"?"parent":"enfant")+'). Les données de la famille sont enregistrées en ligne et partagées entre les comptes autorisés. État : <span id="cloudstate">'+esc(CLOUD.state)+'</span>.</p><div class="toolbar"><a class="btn ghost" href="/cdn-cgi/access/logout">Se déconnecter</a></div></section>';
+}
 window.addEventListener("hashchange", function(){ render(); window.scrollTo(0,0); });
-render();
+if(CLOUD.on) cloudBoot(); else render();
 })();
 </script>
 </body>
