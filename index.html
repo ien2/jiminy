@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0f1b3d">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-title" content="Jiminy">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
@@ -505,6 +505,39 @@ main.wrap>*{min-width:0}
   .card.kid .avatar.lg{width:44px;height:44px;font-size:1.2rem}
   .card.kid>.toolbar{gap:10px}
 }
+
+/* Charte Jiminy · logo « grillon au téléphone bouclier » : le logo vit toujours sur un fond blanc */
+:root{--jg:#7fa52a;--jg-ink:#4d6a10;--jg-soft:#eef6d6;--jy:#ffd629}
+:root[data-theme="dark"]{--jg:#a9d23a;--jg-ink:#c8e85a;--jg-soft:#262f18}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--jg:#a9d23a;--jg-ink:#c8e85a;--jg-soft:#262f18}}
+.brand-mark,header.top .brand-mark,.ctop .brand-mark{--bmbg:#fff;background:#fff;padding:0;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line);width:46px;height:46px}
+.brand-mark svg{width:100%;height:100%}
+.brand-mark.big{width:104px;height:104px;border-radius:26px;padding:0;margin-bottom:14px}
+header.top{background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line)}
+header.top .brand h1{color:var(--ink)}
+header.top .brand p,header.top .saved,header.top input.hsearch::placeholder{color:var(--muted)}
+header.top button.ghost{color:var(--ink);border-color:var(--line)}
+header.top input.hsearch{background-color:var(--bg);color:var(--ink);border:1px solid var(--line);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d5f66' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5.5 5.5'/%3E%3C/svg%3E")}
+nav.tabs{background:var(--bg);border:1px solid var(--line)}
+nav.tabs a{color:var(--muted)}
+nav.tabs a:hover{color:var(--ink);background:var(--surface)}
+nav.tabs a[aria-current="page"]{background:var(--ink);color:var(--surface)}
+header.top a.iconbtn{color:var(--ink);border:1px solid var(--line)}
+header.top a.iconbtn[aria-current="page"]{background:var(--ink);color:var(--surface)}
+.bottomnav a[aria-current="page"]{color:var(--ink)}
+.bottomnav a[aria-current="page"]::after{content:"";display:block;width:18px;height:3px;border-radius:2px;background:var(--jg);margin-top:1px}
+.ring svg circle+circle{stroke:var(--jg)}
+.kicker{color:var(--jg-ink)}
+@media (max-width:760px){header.top .brand-mark{width:40px;height:40px}}
+.ptabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 12px}
+.pchip{display:inline-flex;gap:8px;align-items:center}.pchip .tiny{color:inherit;opacity:.7}
+.pav{width:24px;height:24px;border-radius:50%;background:var(--kc);color:#fff;display:inline-grid;place-items:center;font-size:.8rem;font-weight:700}
+.chip[aria-pressed="true"] .pav{box-shadow:0 0 0 2px var(--surface)}
+.padd{display:inline-flex;gap:6px;align-items:center}.padd input{width:150px}
+.pquest{display:grid;gap:14px}.pquest+.pquest{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.pcard{display:grid;gap:16px}
+.wrap.ctop-row{padding-top:12px;padding-bottom:12px}
+.ctop .brand-mark{width:42px;height:42px}
 </style>
 </head>
 <body>
@@ -1376,7 +1409,7 @@ function viewWizard(){
   var body="";
   if(UI.step===1){
     if(!S.kids.length) S.kids.push({id:uid("k"),name:"",year:"",month:"",color:COLORS[0]});
-    body='<div><span class="brand-mark big" aria-hidden="true"><svg viewBox="5 4 91 91" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M40 60 L33 46 L25 76" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="46" cy="65" rx="17" ry="12" fill="var(--bmbg,#18181b)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 75 L56 85 M62 73 L65 84" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 58 Q57 46 52 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="36" r="3.2" fill="var(--bmbg,#18181b)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 10 h26 a6 6 0 0 1 6 6 v6 a6 6 0 0 1 -6 6 h-4 l-1 5 l-5 -5 h-16 a6 6 0 0 1 -6 -6 v-6 a6 6 0 0 1 6 -6 z" fill="var(--bmbg,#18181b)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="19" r="1.8" fill="currentColor"/><circle cx="27" cy="19" r="1.8" fill="currentColor"/><circle cx="34" cy="19" r="1.8" fill="currentColor"/><path d="M64 29 C60 15 72 9 77 15 C80 19 74 22 73 18 M73 28 C78 17 90 17 92 25" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="45" r="18" fill="var(--bmbg,#18181b)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="75" cy="41" r="7" fill="#ffffff" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76.4" cy="42.8" r="2.9" fill="#18181b"/><path d="M68.3 39 A7 7 0 0 1 81.7 39 Q75 37.6 68.3 39 Z" fill="var(--bmbg,#18181b)" stroke="currentColor" stroke-width="2.4000000000000004" stroke-linejoin="round"/><path d="M69 53 Q74 56.5 80 52.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><h1>Bienvenue dans Jiminy</h1><p class="lead muted" style="margin-top:8px">La petite voix numérique de la famille. Cet outil vous aide à suivre la vie numérique de vos enfants : ce qu\'ils utilisent, les réglages à faire, et des repères pour en parler avec eux. Tout reste sur cet ordinateur.</p></div>'+
+    body='<div><span class="brand-mark big" aria-hidden="true"><svg viewBox="40 30 500 540" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M292 156 C262 104 200 80 108 112" fill="none" stroke="#a9d23a" stroke-width="7" stroke-linecap="round"/><path d="M316 150 C300 92 246 54 152 60" fill="none" stroke="#a9d23a" stroke-width="7" stroke-linecap="round"/><path d="M262 450 L282 532" stroke="#a9d23a" stroke-width="13" stroke-linecap="round"/><path d="M258 540 Q284 520 312 540 Z" fill="#8f9f2e"/><path d="M352 330 C300 318 190 338 104 392 C160 404 260 400 340 380 Z" fill="#c8e85a"/><ellipse cx="300" cy="402" rx="88" ry="76" fill="#ffd629"/><path d="M306 340 Q350 372 354 424 M276 344 Q326 384 326 456 M246 360 Q290 406 286 470" fill="none" stroke="#f0a020" stroke-width="5" stroke-linecap="round"/><path d="M150 372 L204 534" stroke="#a9d23a" stroke-width="13" stroke-linecap="round"/><path d="M176 542 Q204 520 234 542 Z" fill="#8f9f2e"/><path d="M118 366 C150 350 250 400 284 440 C276 456 250 454 226 440 C180 414 128 392 118 366 Z" fill="#8f9f2e"/><path d="M352 440 Q368 432 388 462" fill="none" stroke="#a9d23a" stroke-width="13" stroke-linecap="round"/><path d="M376 470 Q392 454 410 468 Z" fill="#8f9f2e"/><path d="M348 390 Q384 398 410 388" fill="none" stroke="#a9d23a" stroke-width="13" stroke-linecap="round"/><path d="M404 380 Q430 380 428 392 Q420 400 404 398 Z" fill="#8f9f2e"/><ellipse cx="336" cy="322" rx="40" ry="24" fill="#7fa52a"/><path d="M356 334 Q404 336 410 300" fill="none" stroke="#a9d23a" stroke-width="13" stroke-linecap="round"/><circle cx="372" cy="170" r="26" fill="#c8e85a"/><circle cx="374" cy="168" r="19" fill="#5a2318"/><circle cx="368" cy="160" r="5" fill="#fff"/><ellipse cx="322" cy="238" rx="94" ry="86" fill="#a9d23a"/><path d="M232 262 C250 318 380 330 412 258 C380 304 262 310 232 262 Z" fill="#7fa52a" opacity=".35"/><circle cx="318" cy="182" r="3.6" fill="#c8e85a"/><circle cx="332" cy="176" r="3.6" fill="#c8e85a"/><circle cx="330" cy="190" r="3.6" fill="#c8e85a"/><circle cx="276" cy="250" r="44" fill="#fff"/><circle cx="270" cy="256" r="34" fill="#5a2318"/><circle cx="282" cy="238" r="10" fill="#fff"/><circle cx="260" cy="272" r="4.5" fill="#fff"/><path d="M354 232 Q372 216 392 230" fill="none" stroke="#2f3a10" stroke-width="5" stroke-linecap="round"/><ellipse cx="380" cy="262" rx="11" ry="7" fill="#ff9e8a" opacity=".55"/><path d="M352 292 Q366 304 380 290" fill="none" stroke="#2f3a10" stroke-width="5" stroke-linecap="round"/><g transform="translate(436 262) rotate(14)"><rect x="-30" y="-52" width="60" height="104" rx="13" fill="#26292f"/><rect x="-23" y="-42" width="46" height="80" rx="6" fill="#eaf6ff"/><g transform="translate(0 0)"><path d="M0 -18 L15 -12 V0 C15 10 8 16 0 19 C-8 16 -15 10 -15 0 V-12 Z" fill="#ff5d6c"/><path d="M-6 0 l4 5 l9 -10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="-8" y="43" width="16" height="3" rx="1.5" fill="#55595f"/></g><path d="M398 306 Q404 290 422 294" fill="none" stroke="#7fa52a" stroke-width="12" stroke-linecap="round"/><circle cx="412" cy="300" r="12" fill="#7fa52a"/></svg></span><h1>Bienvenue dans Jiminy</h1><p class="lead muted" style="margin-top:8px">La petite voix numérique de la famille. Cet outil vous aide à suivre la vie numérique de vos enfants : ce qu\'ils utilisent, les réglages à faire, et des repères pour en parler avec eux. Tout reste sur cet ordinateur.</p></div>'+
       '<div class="card"><h2>Vos enfants</h2><p class="small muted">Le prénom et l\'année de naissance suffisent. L\'âge sert à adapter les conseils.</p>'+kidRows()+
       '<div class="toolbar"><button type="button" class="ghost" data-act="add-kid">Ajouter un enfant</button></div></div>'+
       '<div class="toolbar"><button type="button" data-act="w-next">Continuer</button><button type="button" class="quiet" data-act="import">J\'ai déjà un fichier de sauvegarde</button></div>';
@@ -1386,7 +1419,7 @@ function viewWizard(){
       S.kids.map(function(k){ return '<div class="card kid" style="--kc:'+esc(k.color)+'"><h2>'+esc(k.name)+'</h2><div class="pills">'+devs.map(function(it){ return chip(it,k); }).join("")+'</div></div>'; }).join("")+
       '<div class="toolbar"><button type="button" data-act="w-next">Continuer</button><button type="button" class="ghost" data-act="w-back">Retour</button></div>';
   } else if(UI.step===4){
-    body='<div><h1>Vos outils à vous</h1><p class="lead muted" style="margin-top:8px">Six questions sur votre propre équipement. Elles servent à choisir les bons outils de contrôle parental et à vous proposer un plan pas à pas.</p></div>'+
+    body='<div><h1>Vos outils à vous</h1><p class="lead muted" style="margin-top:8px">Quelques questions pour chaque parent, sur son propre équipement. Elles servent à choisir les bons outils de contrôle parental et à vous proposer un plan pas à pas.</p></div>'+
       '<div class="card grid" style="gap:18px">'+questionsHtml()+'</div>'+
       '<div class="toolbar"><button type="button" data-act="w-done">Voir mon plan</button><button type="button" class="ghost" data-act="w-back">Retour</button></div>';
   } else {
@@ -1493,11 +1526,11 @@ function childBody(k, forExport){
 }
 function viewChild(){
   var k=kid(UI.child);
-  return '<div class="childmode" style="--kc:'+esc(k.color)+'"><header class="ctop"><div class="wrap ctop-row"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="5 4 91 91" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M40 60 L33 46 L25 76" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="46" cy="65" rx="17" ry="12" fill="var(--bmbg,#18181b)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 75 L56 85 M62 73 L65 84" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 58 Q57 46 52 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="36" r="3.2" fill="var(--bmbg,#18181b)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 10 h26 a6 6 0 0 1 6 6 v6 a6 6 0 0 1 -6 6 h-4 l-1 5 l-5 -5 h-16 a6 6 0 0 1 -6 -6 v-6 a6 6 0 0 1 6 -6 z" fill="var(--bmbg,#18181b)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="19" r="1.8" fill="currentColor"/><circle cx="27" cy="19" r="1.8" fill="currentColor"/><circle cx="34" cy="19" r="1.8" fill="currentColor"/><path d="M64 29 C60 15 72 9 77 15 C80 19 74 22 73 18 M73 28 C78 17 90 17 92 25" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="45" r="18" fill="var(--bmbg,#18181b)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="75" cy="41" r="7" fill="#ffffff" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76.4" cy="42.8" r="2.9" fill="#18181b"/><path d="M68.3 39 A7 7 0 0 1 81.7 39 Q75 37.6 68.3 39 Z" fill="var(--bmbg,#18181b)" stroke="currentColor" stroke-width="2.4000000000000004" stroke-linejoin="round"/><path d="M69 53 Q74 56.5 80 52.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Jiminy</b><span class="small muted"> · l\'espace de '+esc(k.name)+'</span></div></div><button type="button" class="ghost" data-act="child-exit">Revenir à l\'espace parent</button></div></header><main class="wrap cmain">'+childBody(k,false)+'</main></div>';
+  return '<div class="childmode" style="--kc:'+esc(k.color)+'"><header class="ctop"><div class="wrap ctop-row"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="40 30 500 540" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M292 156 C262 104 200 80 108 112" fill="none" stroke="#a9d23a" stroke-width="7" stroke-linecap="round"/><path d="M316 150 C300 92 246 54 152 60" fill="none" stroke="#a9d23a" stroke-width="7" stroke-linecap="round"/><path d="M262 450 L282 532" stroke="#a9d23a" stroke-width="13" stroke-linecap="round"/><path d="M258 540 Q284 520 312 540 Z" fill="#8f9f2e"/><path d="M352 330 C300 318 190 338 104 392 C160 404 260 400 340 380 Z" fill="#c8e85a"/><ellipse cx="300" cy="402" rx="88" ry="76" fill="#ffd629"/><path d="M306 340 Q350 372 354 424 M276 344 Q326 384 326 456 M246 360 Q290 406 286 470" fill="none" stroke="#f0a020" stroke-width="5" stroke-linecap="round"/><path d="M150 372 L204 534" stroke="#a9d23a" stroke-width="13" stroke-linecap="round"/><path d="M176 542 Q204 520 234 542 Z" fill="#8f9f2e"/><path d="M118 366 C150 350 250 400 284 440 C276 456 250 454 226 440 C180 414 128 392 118 366 Z" fill="#8f9f2e"/><path d="M352 440 Q368 432 388 462" fill="none" stroke="#a9d23a" stroke-width="13" stroke-linecap="round"/><path d="M376 470 Q392 454 410 468 Z" fill="#8f9f2e"/><path d="M348 390 Q384 398 410 388" fill="none" stroke="#a9d23a" stroke-width="13" stroke-linecap="round"/><path d="M404 380 Q430 380 428 392 Q420 400 404 398 Z" fill="#8f9f2e"/><ellipse cx="336" cy="322" rx="40" ry="24" fill="#7fa52a"/><path d="M356 334 Q404 336 410 300" fill="none" stroke="#a9d23a" stroke-width="13" stroke-linecap="round"/><circle cx="372" cy="170" r="26" fill="#c8e85a"/><circle cx="374" cy="168" r="19" fill="#5a2318"/><circle cx="368" cy="160" r="5" fill="#fff"/><ellipse cx="322" cy="238" rx="94" ry="86" fill="#a9d23a"/><path d="M232 262 C250 318 380 330 412 258 C380 304 262 310 232 262 Z" fill="#7fa52a" opacity=".35"/><circle cx="318" cy="182" r="3.6" fill="#c8e85a"/><circle cx="332" cy="176" r="3.6" fill="#c8e85a"/><circle cx="330" cy="190" r="3.6" fill="#c8e85a"/><circle cx="276" cy="250" r="44" fill="#fff"/><circle cx="270" cy="256" r="34" fill="#5a2318"/><circle cx="282" cy="238" r="10" fill="#fff"/><circle cx="260" cy="272" r="4.5" fill="#fff"/><path d="M354 232 Q372 216 392 230" fill="none" stroke="#2f3a10" stroke-width="5" stroke-linecap="round"/><ellipse cx="380" cy="262" rx="11" ry="7" fill="#ff9e8a" opacity=".55"/><path d="M352 292 Q366 304 380 290" fill="none" stroke="#2f3a10" stroke-width="5" stroke-linecap="round"/><g transform="translate(436 262) rotate(14)"><rect x="-30" y="-52" width="60" height="104" rx="13" fill="#26292f"/><rect x="-23" y="-42" width="46" height="80" rx="6" fill="#eaf6ff"/><g transform="translate(0 0)"><path d="M0 -18 L15 -12 V0 C15 10 8 16 0 19 C-8 16 -15 10 -15 0 V-12 Z" fill="#ff5d6c"/><path d="M-6 0 l4 5 l9 -10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="-8" y="43" width="16" height="3" rx="1.5" fill="#55595f"/></g><path d="M398 306 Q404 290 422 294" fill="none" stroke="#7fa52a" stroke-width="12" stroke-linecap="round"/><circle cx="412" cy="300" r="12" fill="#7fa52a"/></svg></span><div><b>Jiminy</b><span class="small muted"> · l\'espace de '+esc(k.name)+'</span></div></div><button type="button" class="ghost" data-act="child-exit">Revenir à l\'espace parent</button></div></header><main class="wrap cmain">'+childBody(k,false)+'</main></div>';
 }
 function exportChild(k){
   var css=document.querySelector("style").textContent;
-  var html='<!DOCTYPE html>\n<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jiminy · l\'espace de '+esc(k.name)+'</title><style>'+css+'</style></head><body><div class="childmode" style="--kc:'+esc(k.color)+'"><header class="ctop"><div class="wrap ctop-row"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="5 4 91 91" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M40 60 L33 46 L25 76" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="46" cy="65" rx="17" ry="12" fill="var(--bmbg,#18181b)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 75 L56 85 M62 73 L65 84" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 58 Q57 46 52 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="36" r="3.2" fill="var(--bmbg,#18181b)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 10 h26 a6 6 0 0 1 6 6 v6 a6 6 0 0 1 -6 6 h-4 l-1 5 l-5 -5 h-16 a6 6 0 0 1 -6 -6 v-6 a6 6 0 0 1 6 -6 z" fill="var(--bmbg,#18181b)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="19" r="1.8" fill="currentColor"/><circle cx="27" cy="19" r="1.8" fill="currentColor"/><circle cx="34" cy="19" r="1.8" fill="currentColor"/><path d="M64 29 C60 15 72 9 77 15 C80 19 74 22 73 18 M73 28 C78 17 90 17 92 25" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="45" r="18" fill="var(--bmbg,#18181b)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="75" cy="41" r="7" fill="#ffffff" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76.4" cy="42.8" r="2.9" fill="#18181b"/><path d="M68.3 39 A7 7 0 0 1 81.7 39 Q75 37.6 68.3 39 Z" fill="var(--bmbg,#18181b)" stroke="currentColor" stroke-width="2.4000000000000004" stroke-linejoin="round"/><path d="M69 53 Q74 56.5 80 52.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><div><b>Jiminy</b><span class="small muted"> · l\'espace de '+esc(k.name)+'</span></div></div><span class="tiny muted">Mis à jour le '+esc(fmtDate(todayISO()))+'</span></div></header><main class="wrap cmain">'+childBody(k,true)+'</main></div></body></html>';
+  var html='<!DOCTYPE html>\n<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jiminy · l\'espace de '+esc(k.name)+'</title><style>'+css+'</style></head><body><div class="childmode" style="--kc:'+esc(k.color)+'"><header class="ctop"><div class="wrap ctop-row"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="40 30 500 540" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M292 156 C262 104 200 80 108 112" fill="none" stroke="#a9d23a" stroke-width="7" stroke-linecap="round"/><path d="M316 150 C300 92 246 54 152 60" fill="none" stroke="#a9d23a" stroke-width="7" stroke-linecap="round"/><path d="M262 450 L282 532" stroke="#a9d23a" stroke-width="13" stroke-linecap="round"/><path d="M258 540 Q284 520 312 540 Z" fill="#8f9f2e"/><path d="M352 330 C300 318 190 338 104 392 C160 404 260 400 340 380 Z" fill="#c8e85a"/><ellipse cx="300" cy="402" rx="88" ry="76" fill="#ffd629"/><path d="M306 340 Q350 372 354 424 M276 344 Q326 384 326 456 M246 360 Q290 406 286 470" fill="none" stroke="#f0a020" stroke-width="5" stroke-linecap="round"/><path d="M150 372 L204 534" stroke="#a9d23a" stroke-width="13" stroke-linecap="round"/><path d="M176 542 Q204 520 234 542 Z" fill="#8f9f2e"/><path d="M118 366 C150 350 250 400 284 440 C276 456 250 454 226 440 C180 414 128 392 118 366 Z" fill="#8f9f2e"/><path d="M352 440 Q368 432 388 462" fill="none" stroke="#a9d23a" stroke-width="13" stroke-linecap="round"/><path d="M376 470 Q392 454 410 468 Z" fill="#8f9f2e"/><path d="M348 390 Q384 398 410 388" fill="none" stroke="#a9d23a" stroke-width="13" stroke-linecap="round"/><path d="M404 380 Q430 380 428 392 Q420 400 404 398 Z" fill="#8f9f2e"/><ellipse cx="336" cy="322" rx="40" ry="24" fill="#7fa52a"/><path d="M356 334 Q404 336 410 300" fill="none" stroke="#a9d23a" stroke-width="13" stroke-linecap="round"/><circle cx="372" cy="170" r="26" fill="#c8e85a"/><circle cx="374" cy="168" r="19" fill="#5a2318"/><circle cx="368" cy="160" r="5" fill="#fff"/><ellipse cx="322" cy="238" rx="94" ry="86" fill="#a9d23a"/><path d="M232 262 C250 318 380 330 412 258 C380 304 262 310 232 262 Z" fill="#7fa52a" opacity=".35"/><circle cx="318" cy="182" r="3.6" fill="#c8e85a"/><circle cx="332" cy="176" r="3.6" fill="#c8e85a"/><circle cx="330" cy="190" r="3.6" fill="#c8e85a"/><circle cx="276" cy="250" r="44" fill="#fff"/><circle cx="270" cy="256" r="34" fill="#5a2318"/><circle cx="282" cy="238" r="10" fill="#fff"/><circle cx="260" cy="272" r="4.5" fill="#fff"/><path d="M354 232 Q372 216 392 230" fill="none" stroke="#2f3a10" stroke-width="5" stroke-linecap="round"/><ellipse cx="380" cy="262" rx="11" ry="7" fill="#ff9e8a" opacity=".55"/><path d="M352 292 Q366 304 380 290" fill="none" stroke="#2f3a10" stroke-width="5" stroke-linecap="round"/><g transform="translate(436 262) rotate(14)"><rect x="-30" y="-52" width="60" height="104" rx="13" fill="#26292f"/><rect x="-23" y="-42" width="46" height="80" rx="6" fill="#eaf6ff"/><g transform="translate(0 0)"><path d="M0 -18 L15 -12 V0 C15 10 8 16 0 19 C-8 16 -15 10 -15 0 V-12 Z" fill="#ff5d6c"/><path d="M-6 0 l4 5 l9 -10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="-8" y="43" width="16" height="3" rx="1.5" fill="#55595f"/></g><path d="M398 306 Q404 290 422 294" fill="none" stroke="#7fa52a" stroke-width="12" stroke-linecap="round"/><circle cx="412" cy="300" r="12" fill="#7fa52a"/></svg></span><div><b>Jiminy</b><span class="small muted"> · l\'espace de '+esc(k.name)+'</span></div></div><span class="tiny muted">Mis à jour le '+esc(fmtDate(todayISO()))+'</span></div></header><main class="wrap cmain">'+childBody(k,true)+'</main></div></body></html>';
   download("jiminy-espace-"+slug(k.name)+".html", html, "text/html");
 }
 function statusOpts(it){ return famOf(it)==="outil" ? [["","Non activé"],["utilise","Activé"]] : famOf(it)==="compte" ? STATUS_ACCT : STATUS; }
@@ -1731,7 +1764,7 @@ function viewReglages(){
 }
 function viewAccueil(){
   var tot=planTotals(), ns=nextStep(), tp=monthTopics()[0];
-  var plan=!S.parentDone?'<section class="card soft"><h2>Commencez par votre plan de mise en place</h2><p class="small">Six questions sur votre propre équipement : l\'outil vous dit quels contrôles parentaux activer, et comment.</p><div class="toolbar"><a class="btn" href="#mise-en-place">Répondre aux questions</a></div></section>'
+  var plan=!S.parentDone?'<section class="card soft"><h2>Commencez par votre plan de mise en place</h2><p class="small">Quelques questions pour chaque parent sur son équipement : Jiminy vous dit quels contrôles parentaux activer, et comment.</p><div class="toolbar"><a class="btn" href="#mise-en-place">Répondre aux questions</a></div></section>'
     :(ns?'<section class="card soft"><div class="toolbar" style="justify-content:space-between"><h3>Mise en place</h3><span class="pill plain">'+tot.n+' / '+tot.t+' étapes</span></div>'+progressBar(tot.n,tot.t)+'<p class="small"><span class="muted">Prochaine étape · '+esc(guideTitle(ns.e))+' :</span> '+esc(ns.s[1])+'</p><div class="toolbar"><a class="btn ghost" href="#mise-en-place">Continuer</a></div></section>':'');
   var acts=[]; S.kids.forEach(function(k){ todos(k).forEach(function(x){ acts.push({k:k,x:x}); }); });
   acts.sort(function(a,b){ return (b.x.warn?1:0)-(a.x.warn?1:0); });
@@ -1996,6 +2029,168 @@ function viewGuides(){
     '<section class="card"><h2>Vos comptes de parent</h2><p class="small muted">Le socle de tout le reste.</p>'+progressBar(PARENT.filter(function(x){return resolved("parent:"+x[0]);}).length,PARENT.length)+checklist(PARENT,"parent")+'</section>';
 }
 
+/* ==== Parents : un profil et un questionnaire par parent ==== */
+var FAMILY_Q=["homes"];
+var PQ_EXTRA=[{k:"garde",q:"Les enfants sont avec vous…",o:[["toujours","Tout le temps"],["alternee","En garde alternée"],["partiel","Les week-ends ou les vacances"]]}];
+var PCOLORS=["#3f3f46","#7a5534","#4d6a10","#5b4b8a"];
+function pid(){ return "par_"+Math.random().toString(36).slice(2,8); }
+function parentsList(){ return S.parents||[]; }
+function parentById(id){ return parentsList().filter(function(p){return p.id===id;})[0]; }
+function meParent(){ if(!(typeof CLOUD!=="undefined"&&CLOUD.on&&CLOUD.me&&CLOUD.me.role==="parent")) return null; var em=(CLOUD.me.email||"").toLowerCase(); return parentsList().filter(function(p){return (p.email||"").toLowerCase()===em;})[0]||null; }
+function curParent(){ var p=parentById(UI.pSel); if(!p){ p=meParent()||parentsList()[0]; if(p) UI.pSel=p.id; } return p; }
+function migrateParents(){
+  if(!S || !S.app) return;
+  var me=(typeof CLOUD!=="undefined"&&CLOUD.on&&CLOUD.me&&CLOUD.me.role==="parent")?CLOUD.me:null;
+  var changed=false;
+  if(!Array.isArray(S.parents)){ changed=true;
+    var old=S.parent||{}, ans={}; Object.keys(old).forEach(function(k){ if(FAMILY_Q.indexOf(k)<0) ans[k]=old[k]; });
+    var p={id:pid(),name:me?(me.name||"Parent 1"):"Parent 1",email:me?me.email:"",ans:ans,done:!!S.parentDone};
+    S.parents=[p];
+    Object.keys(S.checks||{}).forEach(function(k){ var m=/^parent:(s\d+)$/.exec(k); if(m){ S.checks["parent:"+p.id+":"+m[1]]=S.checks[k]; delete S.checks[k]; } });
+    Object.keys(S.na||{}).forEach(function(k){ var m=/^parent:(s\d+)$/.exec(k); if(m){ S.na["parent:"+p.id+":"+m[1]]=S.na[k]; delete S.na[k]; } });
+  }
+  if(me && !meParent()){
+    var byName=S.parents.filter(function(p){ return !p.email && (p.name||"").toLowerCase()===(me.name||"").toLowerCase(); })[0];
+    var blank1=S.parents.filter(function(p){ return !p.email && /^Parent \d$/.test(p.name||""); })[0];
+    var t=byName||(S.parents.length===1&&blank1?blank1:null);
+    if(t){ t.email=me.email; if(/^Parent \d$/.test(t.name||"")) t.name=me.name||t.name; }
+    else S.parents.push({id:pid(),name:me.name||"Parent",email:me.email,ans:{},done:false});
+    changed=true;
+  }
+  syncParent();
+  if(changed) setTimeout(function(){ try{ save(); }catch(e){} },0);
+}
+function syncParent(){
+  var keep={}; FAMILY_Q.forEach(function(k){ if(S.parent&&S.parent[k]!=null) keep[k]=S.parent[k]; });
+  var m=keep;
+  QUESTIONS.concat(PQ_EXTRA).forEach(function(q){ if(FAMILY_Q.indexOf(q.k)>=0) return;
+    var vals=[]; parentsList().forEach(function(p){ var v=(p.ans||{})[q.k]; (Array.isArray(v)?v:(v!=null?[v]:[])).forEach(function(x){ if(vals.indexOf(x)<0) vals.push(x); }); });
+    if(q.multi){ var real=vals.filter(function(x){return x!=="aucun"&&x!=="aucune";}); if(vals.length) m[q.k]=real.length?real:[vals[0]]; }
+    else if(vals.length){ var pick=vals.filter(function(x){return ["non","nsp","aucun","autre"].indexOf(x)<0;})[0]; m[q.k]=pick||vals[0]; }
+  });
+  if(m.level){ var lv=parentsList().map(function(p){return (p.ans||{}).level;}); if(lv.indexOf("debut")>=0) m.level="debut"; else if(lv.indexOf("moyen")>=0) m.level="moyen"; }
+  S.parent=m; S.parentDone=parentsList().some(function(p){return p.done;})||!!S.parentDone&&!parentsList().length;
+}
+function pAns(p,k){ var v=(p.ans||{})[k]; return Array.isArray(v)?v:(v!=null?[v]:[]); }
+function parentChip(p,on,extra){ return '<button type="button" class="chip pchip" aria-pressed="'+(!!on)+'" data-act="p-sel" data-p="'+p.id+'"><span class="pav" style="--kc:'+PCOLORS[parentsList().indexOf(p)%PCOLORS.length]+'">'+esc((p.name||"?").charAt(0).toUpperCase())+'</span>'+esc(p.name)+(extra||'')+'</button>'; }
+function pAvatar(p){ return '<span class="avatar sm" aria-hidden="true" style="--kc:'+PCOLORS[parentsList().indexOf(p)%PCOLORS.length]+'">'+esc((p.name||"?").charAt(0).toUpperCase())+'</span>'; }
+function parentTabs(){
+  var cur=curParent();
+  return '<div class="ptabs" role="group" aria-label="Choisir le parent">'+parentsList().map(function(p){ return parentChip(p,cur&&p.id===cur.id,p.done?' <span class="tiny muted">✓</span>':' <span class="tiny muted">à remplir</span>'); }).join("")+
+    (UI.pAdd?'<span class="padd"><input type="text" id="p-new" placeholder="Prénom" aria-label="Prénom du parent" autocomplete="off"><button type="button" data-act="p-add-ok">Ajouter</button><button type="button" class="quiet" data-act="p-add-cancel">Annuler</button></span>':'<button type="button" class="quiet" data-act="p-add">+ Ajouter un parent</button>')+'</div>';
+}
+questionsHtml=function(){
+  var p=curParent(), fam=S.parent||{};
+  var famQ=QUESTIONS.filter(function(q){return FAMILY_Q.indexOf(q.k)>=0;});
+  var pq=QUESTIONS.filter(function(q){return FAMILY_Q.indexOf(q.k)<0;}).concat(PQ_EXTRA);
+  var qh=function(q,cur,act){ return '<div class="q" role="group" aria-labelledby="ql-'+q.k+'"><b id="ql-'+q.k+'">'+esc(q.q)+'</b>'+(q.h?'<span class="tiny muted">'+esc(q.h)+'</span>':'')+
+      '<div class="pills">'+q.o.map(function(o){ var on=q.multi?cur.indexOf(o[0])>=0:cur[0]===o[0]; return '<button type="button" class="chip" aria-pressed="'+on+'" data-act="'+act+'" data-q="'+q.k+'" data-v="'+esc(o[0])+'">'+esc(o[1])+'</button>'; }).join("")+'</div></div>'; };
+  if(!p) return '';
+  var canDel=parentsList().length>1 && !(meParent()&&meParent().id===p.id);
+  return '<div class="pquest"><span class="kicker">Pour toute la famille</span>'+famQ.map(function(q){ return qh(q,fam[q.k]!=null?[fam[q.k]]:[],"fanswer"); }).join("")+'</div>'+
+    '<div class="pquest"><span class="kicker">Questionnaire de chaque parent</span><p class="small muted" style="margin:2px 0 8px">Chaque parent répond pour lui-même : ses appareils, ses outils, son aisance. Le plan de mise en place tient compte de tous les parents.</p>'+parentTabs()+
+    '<div class="card soft pcard"><div class="row"><label class="f" for="p-name">Prénom<input type="text" id="p-name" data-pname="'+p.id+'" value="'+esc(p.name||"")+'" autocomplete="off"></label>'+(p.email?'<span class="tiny muted">Compte : '+esc(p.email)+'</span>':'')+'</div>'+
+    pq.map(function(q){ return qh(q,pAns(p,q.k),"panswer"); }).join("")+
+    (canDel?'<div class="toolbar"><button type="button" class="quiet" data-act="p-del" data-p="'+p.id+'">Retirer '+esc(p.name)+' de Jiminy</button></div>':'')+'</div></div>';
+};
+function parentChecksCard(){
+  var p=curParent(); if(!p) return "";
+  var pre="parent:"+p.id, n=PARENT.filter(function(x){return resolved(pre+":"+x[0]);}).length;
+  return '<section class="card"><h2>Les comptes de chaque parent</h2><p class="small muted">Le socle de tout le reste : chacun coche pour lui-même.</p>'+(parentsList().length>1?parentTabs():'')+progressBar(n,PARENT.length)+checklist(PARENT,pre)+'</section>';
+}
+var _viewGuides=viewGuides;
+viewGuides=function(){ var h=_viewGuides(), i=h.lastIndexOf('<section class="card"><h2>Vos comptes de parent</h2>'); return i>=0?h.slice(0,i)+parentChecksCard():h; };
+var _viewSetup=viewSetup;
+viewSetup=function(){
+  var h=_viewSetup(), ps=parentsList(); if(!S.parentDone || UI.qEdit || !ps.length) return h;
+  var todo=ps.filter(function(p){return !p.done;});
+  var card='<section class="card"><div class="toolbar" style="justify-content:space-between"><div><h2>Les questionnaires des parents</h2><p class="small muted">'+(todo.length?esc(todo.map(function(p){return p.name;}).join(" et "))+' '+(todo.length>1?'n\'ont':'n\'a')+' pas encore répondu.':'Tous les parents ont répondu ; le plan tient compte des appareils de chacun.')+'</p></div></div><div class="ptabs">'+ps.map(function(p){ return '<button type="button" class="chip pchip" data-act="p-edit" data-p="'+p.id+'">'+'<span class="pav" style="--kc:'+PCOLORS[ps.indexOf(p)%PCOLORS.length]+'">'+esc((p.name||"?").charAt(0).toUpperCase())+'</span>'+esc(p.name)+' · '+(p.done?'modifier':'répondre')+'</button>'; }).join("")+'<button type="button" class="quiet" data-act="p-add-edit">+ Ajouter un parent</button></div></section>';
+  var i=h.indexOf('<section class="grid"'); return i>=0?h.slice(0,i)+card+h.slice(i):h+card;
+};
+var _viewAccueil=viewAccueil;
+viewAccueil=function(){
+  var h=_viewAccueil(), todo=parentsList().filter(function(p){return !p.done;});
+  if(!S.parentDone || !todo.length) return h;
+  var me=meParent(), mine=me&&!me.done;
+  var card='<section class="card soft"><h3>'+(mine?'Votre questionnaire de parent':'Questionnaire de '+esc(todo.map(function(p){return p.name;}).join(" et ")))+'</h3><p class="small">'+(mine?'Quelques questions sur vos appareils et vos outils : le plan de la famille s\'ajuste à vous.':'Chaque parent répond pour lui-même : ses appareils, ses outils, son aisance avec les réglages. Le plan et le score en tiennent compte.')+'</p><div class="toolbar"><button type="button" class="btn" data-act="p-edit" data-p="'+(mine?me.id:todo[0].id)+'">'+(mine?'Répondre':'Ouvrir le questionnaire')+'</button></div></section>';
+  if(mine){ var k0=h.indexOf('<section'); return k0>=0?h.slice(0,k0)+card+h.slice(k0):card+h; }
+  var i=h.indexOf('<section class="card"><h2>À faire maintenant'); return i>=0?h.slice(0,i)+card+h.slice(i):h+card;
+};
+
+/* Point numérique : chaque parent répond pour lui-même */
+var REVIEW_PARENT1=[
+ ["exemple","Je montre l'exemple : pas de téléphone à table, ni tard le soir","temps-ecran"],
+ ["ecoute","Je pose mon téléphone quand mes enfants me parlent","temps-ecran"],
+ ["temps","Mon propre temps d'écran me paraît raisonnable","temps-ecran"],
+ ["connaitre","Je sais ce que mes enfants utilisent, et pourquoi","reseaux-sociaux"],
+ ["sujet","J'ai parlé d'un sujet numérique avec eux ce mois-ci",""],
+ ["outils","Je sais me servir des outils de contrôle installés","contournement"],
+ ["comptes","Mes propres comptes sont protégés (double authentification)","arnaques"],
+ ["alignes","J'applique les mêmes règles que l'autre parent","deux-maisons"]
+];
+function rvParentAns(rv,p){ if(!rv) return null; if(rv.parents) return rv.parents[p.id]||null; return rv.parent||null; }
+function ansPct(a){ if(!a) return null; var ks=Object.keys(a).filter(function(q){return a[q]!=null;}); if(!ks.length) return null; return 100*ks.reduce(function(s,q){return s+(+a[q]);},0)/(2*ks.length); }
+function parentScoreOf(p,rv){
+  var tot=planTotals(), cfg=tot.t?100*tot.n/tot.t:null, pre="parent:"+p.id;
+  var parts=[PARENT.filter(function(x){return resolved(pre+":"+x[0]);}).length/PARENT.length*100];
+  if(cfg!=null) parts.push(cfg); var ap=ansPct(rvParentAns(rv,p)); if(ap!=null) parts.push(ap);
+  if(!p.done) parts.push(0);
+  return Math.round(parts.reduce(function(a,b){return a+b;},0)/parts.length);
+}
+parentScore=function(rv){ var ps=parentsList(); if(!ps.length) return 0; return Math.round(ps.reduce(function(s,p){return s+parentScoreOf(p,rv);},0)/ps.length); };
+familyScore=function(rv){ rv=rv||lastReview(); var vals=S.kids.map(function(k){return kidScore100(k,rv);}).filter(function(v){return v!=null;}); parentsList().forEach(function(p){ vals.push(parentScoreOf(p,rv)); }); if(!vals.length) return null; return Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length); };
+var _scoreCard=scoreCard;
+scoreCard=function(){
+  var h=_scoreCard(), rv=lastReview(), i=h.indexOf('<span class="scorekid static">'), j=h.indexOf('</div>',i);
+  if(i<0) return h;
+  return h.slice(0,i)+parentsList().map(function(p){ return '<button type="button" class="scorekid" data-act="p-edit" data-p="'+p.id+'" title="Questionnaire de '+esc(p.name)+'">'+pAvatar(p)+'<span>'+esc(p.name)+'</span><b>'+parentScoreOf(p,rv)+'</b></button>'; }).join("")+h.slice(j);
+};
+var _reviewForm=reviewForm;
+reviewForm=function(){
+  var h=_reviewForm(), R=UI.rv; R.parents=R.parents||{};
+  var q3=function(p,qid,label,cur){ return '<div class="rvq"><span>'+esc(label)+'</span><div class="seg3" role="group" aria-label="'+esc(label)+'">'+RV_OPTS.map(function(o){ return '<button type="button" class="chip" aria-pressed="'+(cur===o[0])+'" data-act="rvp-set" data-p="'+p.id+'" data-q="'+qid+'" data-v="'+o[0]+'">'+o[1]+'</button>'; }).join("")+'</div></div>'; };
+  var block=parentsList().map(function(p){ var a=R.parents[p.id]||{}; return '<section class="card"><div class="kidhead">'+pAvatar(p)+'<div><h3>Côté '+esc(p.name)+'</h3><span class="small muted">Chaque parent répond pour soi, sans se juger.</span></div></div><div class="rvlist">'+REVIEW_PARENT1.map(function(q){ return q3(p,q[0],q[1],a[q[0]]); }).join("")+'</div></section>'; }).join("");
+  var i=h.indexOf('<section class="card"><h3>Pour les parents</h3>'), j=h.indexOf('</section>',i);
+  return i>=0?h.slice(0,i)+block+h.slice(j+10):h+block;
+};
+var _reviewAdvice=reviewAdvice;
+reviewAdvice=function(rv){
+  var r=_reviewAdvice(rv); if(!rv.parents) return r;
+  var ids={}; r.conseils.forEach(function(c){ids[c]=1;});
+  parentsList().forEach(function(p){ var a=rv.parents[p.id]||{}; REVIEW_PARENT1.forEach(function(q){ if(a[q[0]]!=null && +a[q[0]]<2){ if(q[2]&&usage(q[2])) ids[q[2]]=1; r.weak.push(p.name+" : "+q[1].charAt(0).toLowerCase()+q[1].slice(1)); } }); });
+  r.conseils=Object.keys(ids); return r;
+};
+var _saveReview=saveReview;
+saveReview=function(){
+  var R=UI.rv, pars=R&&R.parents; if(R) R.parent={};
+  var n=(S.reviews||[]).length; _saveReview();
+  if(pars && S.reviews.length>n){ var rv=S.reviews[S.reviews.length-1]; rv.parents=pars; delete rv.parent; rv.scores.parents={}; parentsList().forEach(function(p){ rv.scores.parents[p.id]=parentScoreOf(p,rv); }); rv.scores.family=familyScore(rv);
+    var adv=reviewAdvice(rv), j=S.journal[S.journal.length-1]; if(j&&j.review===rv.id){ j.watch=adv.weak.slice(0,8).join(" · "); j.conseils=adv.conseils; j.score=rv.scores.family; } save(); render(); }
+};
+var _migrateColors=migrateColors;
+migrateColors=function(){ _migrateColors(); migrateParents(); };
+
+document.addEventListener("click",function(ev){
+  var t=ev.target.closest?ev.target.closest("[data-act]"):null; if(!t) return; var a=t.dataset.act, p;
+  var stop=function(){ ev.stopPropagation(); ev.preventDefault(); };
+  if(a==="panswer"){ stop(); p=curParent(); if(!p) return; p.ans=p.ans||{}; var q=QUESTIONS.concat(PQ_EXTRA).filter(function(x){return x.k===t.dataset.q;})[0], v=t.dataset.v;
+    if(q&&q.multi){ var av=pAns(p,q.k).slice(), none=["aucun","aucune"]; if(none.indexOf(v)>=0) av=av.indexOf(v)>=0?[]:[v]; else { av=av.filter(function(x){return none.indexOf(x)<0;}); av=av.indexOf(v)>=0?av.filter(function(x){return x!==v;}):av.concat([v]); } p.ans[q.k]=av; }
+    else p.ans[t.dataset.q]=(p.ans[t.dataset.q]===v?null:v);
+    syncParent(); rerender(); }
+  else if(a==="fanswer"){ stop(); S.parent=S.parent||{}; S.parent[t.dataset.q]=t.dataset.v; syncParent(); rerender(); }
+  else if(a==="p-sel"){ stop(); UI.pSel=t.dataset.p; render(); }
+  else if(a==="p-edit"){ stop(); UI.pSel=t.dataset.p; UI.qEdit=true; UI.sub=UI.sub||{}; UI.sub.guides="mise"; if(location.hash!=="#guides") location.hash="#guides"; else render(); window.scrollTo(0,0); }
+  else if(a==="p-add-edit"){ stop(); UI.qEdit=true; UI.pAdd=true; render(); var f=document.getElementById("p-new"); if(f) f.focus(); }
+  else if(a==="p-add"){ stop(); UI.pAdd=true; render(); var f2=document.getElementById("p-new"); if(f2) f2.focus(); }
+  else if(a==="p-add-cancel"){ stop(); UI.pAdd=false; render(); }
+  else if(a==="p-add-ok"){ stop(); var nm=(document.getElementById("p-new")||{}).value; nm=(nm||"").trim(); if(!nm) return; var np={id:pid(),name:nm,email:"",ans:{},done:false}; S.parents.push(np); UI.pSel=np.id; UI.pAdd=false; UI.qEdit=true; rerender(); }
+  else if(a==="p-del"){ stop(); p=parentById(t.dataset.p); if(!p||!confirm("Retirer "+p.name+" de Jiminy ? Ses réponses seront effacées.")) return; S.parents=S.parents.filter(function(x){return x!==p;}); Object.keys(S.checks).forEach(function(k){ if(k.indexOf("parent:"+p.id+":")===0) delete S.checks[k]; }); UI.pSel=null; syncParent(); rerender(); }
+  else if(a==="rvp-set"){ stop(); var R=UI.rv; if(!R) return; R.parents=R.parents||{}; var pa=R.parents[t.dataset.p]=R.parents[t.dataset.p]||{}, vv=+t.dataset.v; pa[t.dataset.q]=(pa[t.dataset.q]===vv?null:vv); render(); }
+  else if(a==="q-done"||a==="w-done"){ p=curParent(); if(p){ var nm2=document.getElementById("p-name"); if(nm2&&nm2.value.trim()) p.name=nm2.value.trim(); p.done=true; } }
+},true);
+document.addEventListener("change",function(ev){ var t=ev.target; if(t&&t.dataset&&t.dataset.pname){ var p=parentById(t.dataset.pname), v=t.value.trim(); if(p&&v){ p.name=v; rerender(); } } },true);
+document.addEventListener("keydown",function(ev){ if(ev.key==="Enter"&&ev.target&&ev.target.id==="p-new"){ ev.preventDefault(); var b=document.querySelector('[data-act="p-add-ok"]'); if(b) b.click(); } });
+
 var rendering=false;
 function render(){
   if(rendering){ setTimeout(render,0); return; }
@@ -2010,7 +2205,7 @@ function renderInner(){
   else {
     var tab=currentTab();
     var v={accueil:viewAccueil,enfants:viewEnfants,bibliotheque:viewBibliotheque,guides:viewGuides,famille:viewFamille,reglages:viewReglages}[tab]();
-    app.innerHTML='<header class="top"><div class="wrap"><div class="top-row"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="5 4 91 91" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M40 60 L33 46 L25 76" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="46" cy="65" rx="17" ry="12" fill="var(--bmbg,#18181b)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 75 L56 85 M62 73 L65 84" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 58 Q57 46 52 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="36" r="3.2" fill="var(--bmbg,#18181b)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 10 h26 a6 6 0 0 1 6 6 v6 a6 6 0 0 1 -6 6 h-4 l-1 5 l-5 -5 h-16 a6 6 0 0 1 -6 -6 v-6 a6 6 0 0 1 6 -6 z" fill="var(--bmbg,#18181b)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="19" r="1.8" fill="currentColor"/><circle cx="27" cy="19" r="1.8" fill="currentColor"/><circle cx="34" cy="19" r="1.8" fill="currentColor"/><path d="M64 29 C60 15 72 9 77 15 C80 19 74 22 73 18 M73 28 C78 17 90 17 92 25" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="45" r="18" fill="var(--bmbg,#18181b)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="75" cy="41" r="7" fill="#ffffff" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76.4" cy="42.8" r="2.9" fill="#18181b"/><path d="M68.3 39 A7 7 0 0 1 81.7 39 Q75 37.6 68.3 39 Z" fill="var(--bmbg,#18181b)" stroke="currentColor" stroke-width="2.4000000000000004" stroke-linejoin="round"/><path d="M69 53 Q74 56.5 80 52.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><div><h1>Jiminy</h1><p class="small muted">'+(S.family?esc(S.family)+' · ':'')+'la petite voix numérique de la famille</p></div></div>'+
+    app.innerHTML='<header class="top"><div class="wrap"><div class="top-row"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="40 30 500 540" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M292 156 C262 104 200 80 108 112" fill="none" stroke="#a9d23a" stroke-width="7" stroke-linecap="round"/><path d="M316 150 C300 92 246 54 152 60" fill="none" stroke="#a9d23a" stroke-width="7" stroke-linecap="round"/><path d="M262 450 L282 532" stroke="#a9d23a" stroke-width="13" stroke-linecap="round"/><path d="M258 540 Q284 520 312 540 Z" fill="#8f9f2e"/><path d="M352 330 C300 318 190 338 104 392 C160 404 260 400 340 380 Z" fill="#c8e85a"/><ellipse cx="300" cy="402" rx="88" ry="76" fill="#ffd629"/><path d="M306 340 Q350 372 354 424 M276 344 Q326 384 326 456 M246 360 Q290 406 286 470" fill="none" stroke="#f0a020" stroke-width="5" stroke-linecap="round"/><path d="M150 372 L204 534" stroke="#a9d23a" stroke-width="13" stroke-linecap="round"/><path d="M176 542 Q204 520 234 542 Z" fill="#8f9f2e"/><path d="M118 366 C150 350 250 400 284 440 C276 456 250 454 226 440 C180 414 128 392 118 366 Z" fill="#8f9f2e"/><path d="M352 440 Q368 432 388 462" fill="none" stroke="#a9d23a" stroke-width="13" stroke-linecap="round"/><path d="M376 470 Q392 454 410 468 Z" fill="#8f9f2e"/><path d="M348 390 Q384 398 410 388" fill="none" stroke="#a9d23a" stroke-width="13" stroke-linecap="round"/><path d="M404 380 Q430 380 428 392 Q420 400 404 398 Z" fill="#8f9f2e"/><ellipse cx="336" cy="322" rx="40" ry="24" fill="#7fa52a"/><path d="M356 334 Q404 336 410 300" fill="none" stroke="#a9d23a" stroke-width="13" stroke-linecap="round"/><circle cx="372" cy="170" r="26" fill="#c8e85a"/><circle cx="374" cy="168" r="19" fill="#5a2318"/><circle cx="368" cy="160" r="5" fill="#fff"/><ellipse cx="322" cy="238" rx="94" ry="86" fill="#a9d23a"/><path d="M232 262 C250 318 380 330 412 258 C380 304 262 310 232 262 Z" fill="#7fa52a" opacity=".35"/><circle cx="318" cy="182" r="3.6" fill="#c8e85a"/><circle cx="332" cy="176" r="3.6" fill="#c8e85a"/><circle cx="330" cy="190" r="3.6" fill="#c8e85a"/><circle cx="276" cy="250" r="44" fill="#fff"/><circle cx="270" cy="256" r="34" fill="#5a2318"/><circle cx="282" cy="238" r="10" fill="#fff"/><circle cx="260" cy="272" r="4.5" fill="#fff"/><path d="M354 232 Q372 216 392 230" fill="none" stroke="#2f3a10" stroke-width="5" stroke-linecap="round"/><ellipse cx="380" cy="262" rx="11" ry="7" fill="#ff9e8a" opacity=".55"/><path d="M352 292 Q366 304 380 290" fill="none" stroke="#2f3a10" stroke-width="5" stroke-linecap="round"/><g transform="translate(436 262) rotate(14)"><rect x="-30" y="-52" width="60" height="104" rx="13" fill="#26292f"/><rect x="-23" y="-42" width="46" height="80" rx="6" fill="#eaf6ff"/><g transform="translate(0 0)"><path d="M0 -18 L15 -12 V0 C15 10 8 16 0 19 C-8 16 -15 10 -15 0 V-12 Z" fill="#ff5d6c"/><path d="M-6 0 l4 5 l9 -10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="-8" y="43" width="16" height="3" rx="1.5" fill="#55595f"/></g><path d="M398 306 Q404 290 422 294" fill="none" stroke="#7fa52a" stroke-width="12" stroke-linecap="round"/><circle cx="412" cy="300" r="12" fill="#7fa52a"/></svg></span><div><h1>Jiminy</h1><p class="small muted">'+(S.family?esc(S.family)+' · ':'')+'la petite voix numérique de la famille</p></div></div>'+
       '<div class="toolbar"><span class="saved'+(storageOK?'':' warn')+'"><span class="dot"></span>'+(storageOK?'Enregistré sur cet ordinateur':'Non enregistré : sauvegardez')+'</span><button type="button" class="ghost" data-act="export">Sauvegarder</button><a class="btn ghost iconbtn" href="#reglages" aria-label="Réglages, enfants et sauvegarde" title="Réglages"'+(tab==="reglages"?' aria-current="page"':'')+'>'+svgIcon("gear")+'</a></div></div>'+
       '<nav class="tabs" aria-label="Sections">'+TABS.map(function(t){return '<a href="#'+t[0]+'"'+(t[0]===tab?' aria-current="page"':'')+'>'+svgIcon(TAB_ICON[t[0]]||"globe")+t[1]+'</a>';}).join("")+'</nav></div></header><main class="wrap">'+v+'</main>'+(window.EC_SITE?'<footer class="wrap sitefoot"><span>Vos informations restent dans ce navigateur : rien n\'est envoyé sur Internet.</span> <a href="mentions-legales.html">Mentions légales et confidentialité</a></footer>':'')+bottomNav(tab);
   }

@@ -44,7 +44,7 @@ function forKid(d, kidId) {
   Object.keys(d.use || {}).forEach(it => { const x = (d.use[it] || {})[kidId]; if (x) { out.use[it] = {}; out.use[it][kidId] = { s: x.s, ok: x.ok, set: x.set, via: x.via, acct: x.acct, pa: x.pa, who: x.who }; } });
   out.requests = (d.requests || []).filter(r => r.kid === kidId);
   out.checks = {}; Object.keys(d.checks || {}).forEach(k => { if (k.indexOf(kidId + ":") === 0) out.checks[k] = d.checks[k]; });
-  out.journal = []; out.reviews = []; out.parent = {}; out.na = {}; out.ack = {}; out.libEdits = {}; out.admin = false;
+  out.journal = []; out.reviews = []; out.parent = {}; out.parents = (d.parents || []).map(p => ({ id: p.id, name: p.name })); out.na = {}; out.ack = {}; out.libEdits = {}; out.admin = false;
   return out;
 }
 
