@@ -595,6 +595,12 @@ dl.emo dd{margin:0;align-self:center}
 .kidtab.addmem{display:inline-flex;gap:6px;align-items:center;padding:8px 16px;border:1px dashed var(--line);border-radius:999px;background:transparent;color:var(--muted);text-decoration:none;font-weight:600}
 .kidtab.addmem svg{width:18px;height:18px}
 .kchip.par .avatar{outline:2px solid var(--surface);box-shadow:0 0 0 3px var(--line)}
+
+.appsfor{margin:0 0 14px}.appsfor .pills{align-items:center}
+.appsfor .chip .avatar.sm{width:22px;height:22px;font-size:.7rem;margin-right:4px}
+
+.gall{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.gall.hint{border-style:solid;background:var(--jg-soft);border-color:transparent}
 </style>
 </head>
 <body>
@@ -1158,6 +1164,7 @@ function viewSetup(){
     var open = UI.openG[key]!==undefined ? UI.openG[key] : start;
     return '<details class="guide card'+(complete?' done':'')+'" data-g="'+esc(key)+'"'+(open?' open':'')+(e.kid?' style="--kc:'+esc(e.kid.color)+'"':'')+'><summary><span class="gt">'+(e.kid?kidDot(e.kid)+' ':'')+esc(guideTitle(e))+'</span><span class="pills">'+(start&&p.level==="debut"?'<span class="pill">Commencez ici</span>':'')+'<span class="pill '+(complete?'ok':'plain')+'">'+(complete?'Terminé':d+' / '+t)+'</span></span></summary>'+
       '<div class="gbody"><p class="small">'+esc(G.why)+(e.why?' <span class="muted">Concerne : '+esc(e.why)+'.</span>':'')+'</p>'+
+      (complete?'':gAllBtn(e,key))+
       '<div class="checks">'+G.steps.map(function(s,j){ var k2=gKey(e,s[0]), on=!!S.checks[k2], na=isNA(k2); return '<div class="chkrow'+(na?' na':'')+'"><label class="chk'+(on?' done':'')+'"><input type="checkbox" id="c-'+esc(k2)+'" data-check="'+esc(k2)+'"'+(on?' checked':'')+(na?' disabled':'')+'><span><b class="tiny muted">Étape '+(j+1)+'</b> '+gloss(esc(s[1]))+(s[2]==="f"&&e.kid?'<small>Une seule fois pour toute la famille.</small>':'')+'</span></label>'+(on?'':naBtn(k2))+'</div>'; }).join("")+'</div>'+
       (G.limits&&G.limits.length?'<div><span class="kicker">Bon à savoir</span><ul class="plain small">'+G.limits.map(function(l){return '<li>'+esc(l)+'</li>';}).join("")+'</ul></div>':'')+
       (G.url?'<a class="small" href="'+esc(G.url)+'" target="_blank" rel="noopener">Aide officielle</a>':'')+usageLinks(relatedUsages("g:"+e.g))+'</div></details>';
@@ -2479,8 +2486,10 @@ function migrateMembers(){
 }
 var Q_EQUIP={phone:{iphone:"iphone",android:"android"},computer:{windows:"windows",mac:"mac"},tablet:{ipad:"ipad",android:"android"},suite:{bitdefender:"bitdefender-antivirus"}};
 function questToEquip(p){ var ch=false; Object.keys(Q_EQUIP).forEach(function(k2){ pAns(p,k2).forEach(function(v){ var id=Q_EQUIP[k2][v]; if(id && item(id)){ S.use[id]=S.use[id]||{}; if(!S.use[id][p.id]||!S.use[id][p.id].s){ S.use[id][p.id]={s:"utilise"}; ch=true; } } }); }); return ch; }
+function pqComplete(p){ return QUESTIONS.filter(function(q){return FAMILY_Q.indexOf(q.k)<0;}).concat(PQ_EXTRA).every(function(q){ return pAns(p,q.k).length>0; }); }
+function autoDone(){ var ch=false; parentsList().forEach(function(p){ if(!p.done && pqComplete(p)){ p.done=true; ch=true; } }); if(ch){ syncParent(); setTimeout(function(){ try{ save(); }catch(e){} },0); } }
 var _migrateColors2=migrateColors;
-migrateColors=function(){ _migrateColors2(); migrateMembers(); };
+migrateColors=function(){ _migrateColors2(); migrateMembers(); if(S&&Array.isArray(S.parents)) autoDone(); };
 document.addEventListener("click",function(ev){
   var t=ev.target.closest?ev.target.closest("[data-act]"):null; if(!t) return; var a=t.dataset.act;
   var stop=function(){ ev.stopPropagation(); ev.preventDefault(); };
@@ -2514,6 +2523,44 @@ TABS.length=0; [["accueil","Accueil"],["enfants","Famille"],["bibliotheque","App
 TAB_ICON.bibliotheque="phone"; TAB_ICON.famille="chat";
 ALIAS.membres=["enfants"]; ALIAS.catalogue=["bibliotheque"]; ALIAS.ensemble=["famille"];
 
+/* ==== Famille ↔ Apps : un seul catalogue, filtrable par membre ==== */
+function appsForBar(){
+  var sel=UI.appsFor&&kid(UI.appsFor)?UI.appsFor:"";
+  var chip=function(id,label,m){ return '<button type="button" class="chip'+(m?' pchip':'')+'" data-act="apps-for" data-kid="'+esc(id)+'" data-stay="1" aria-pressed="'+(sel===id)+'">'+(m?avatar(m,"sm"):'')+esc(label)+'</button>'; };
+  var m=sel?kid(sel):null;
+  return '<div class="appsfor"><div class="pills" role="group" aria-label="Afficher le catalogue pour"><span class="tiny muted">Pour :</span>'+chip("","Toute la famille")+allMembers().map(function(x){ return chip(x.id,x.name,x); }).join("")+'</div>'+
+    (m?'<p class="small muted" style="margin:6px 0 0">Vous cochez pour <b>'+esc(m.name)+'</b>. Ce que vous cochez ici apparaît aussitôt sur sa page dans Famille. <button type="button" class="quiet" data-act="apps-back" data-kid="'+esc(m.id)+'">Retour à la page de '+esc(m.name)+'</button></p>':'')+'</div>';
+}
+var _kidToggles2=kidToggles;
+kidToggles=function(it){
+  var sel=UI.appsFor&&kid(UI.appsFor)?UI.appsFor:""; if(!sel) return _kidToggles2(it);
+  var h=_kidToggles2(it); var keep=new RegExp('<button type="button" class="kchip[^"]*" data-act="lib-toggle" data-item="[^"]*" data-kid="'+sel.replace(/[^a-z0-9_]/gi,"")+'"[\\s\\S]*?</button>');
+  var mm=h.match(keep); return '<div class="kadd">'+(mm?mm[0]:'')+'</div>';
+};
+var _viewBib2=viewBibliotheque;
+viewBibliotheque=function(){
+  var h=_viewBib2(), i=h.indexOf('<section class="card">'); if(i<0) return appsForBar()+h;
+  return h.slice(0,i)+appsForBar()+h.slice(i);
+};
+var _viewEnfants2=viewEnfants;
+viewEnfants=function(){
+  var h=_viewEnfants2(), id=UI.memSel;
+  return h.replace(/(<button type="button" data-act="lib-open" data-kid="([^"]+)">[\s\S]*?Ajouter<\/button>)/,function(all,btn,kid2){ return '<span class="toolbar" style="gap:8px">'+btn+'<button type="button" class="ghost" data-act="apps-for" data-kid="'+kid2+'">Voir tout le catalogue</button></span>'; });
+};
+document.addEventListener("click",function(ev){
+  var t=ev.target.closest?ev.target.closest("[data-act=apps-for],[data-act=apps-back]"):null; if(!t) return; ev.stopPropagation(); ev.preventDefault();
+  if(t.dataset.act==="apps-back"){ UI.memSel=t.dataset.kid; UI.appsFor=""; location.hash="#enfants"; window.scrollTo(0,0); return; }
+  UI.appsFor=t.dataset.kid||""; if(location.hash!=="#bibliotheque"&&!t.dataset.stay){ location.hash="#bibliotheque"; window.scrollTo(0,0); } else render();
+},true);
+
+var G_TOOL={"apple":"temps-ecran","apple-local":"temps-ecran","microsoft":"ms-family","fl-account":"family-link","fl-android":"family-link","nintendo":"nintendo-app","suite":"bitdefender"};
+function gAllBtn(e,key){
+  var tool=G_TOOL[e.g], inUse=tool&&item(tool)&&(e.kid?u(tool,e.kid.id).s==="utilise":S.kids.some(function(k){return u(tool,k.id).s==="utilise";}));
+  return '<div class="gall'+(inUse?' hint':'')+'">'+(inUse?'<span class="small">Vous avez indiqué que <b>'+esc(item(tool).name)+'</b> est déjà en place'+(e.kid?' pour '+esc(e.kid.name):'')+'. Si ces réglages sont faits, cochez tout d\'un coup.</span>':'<span class="small muted">Déjà réglé avant d\'utiliser Jiminy ?</span>')+'<button type="button" class="ghost" data-act="g-all" data-g="'+esc(key)+'">Tout est déjà en place</button></div>';
+}
+document.addEventListener("click",function(ev){ var t=ev.target.closest?ev.target.closest("[data-act=g-all]"):null; if(!t) return; ev.stopPropagation(); ev.preventDefault();
+  var e=plan().filter(function(x){ return x.g+(x.kid?":"+x.kid.id:"")===t.dataset.g; })[0]; if(!e) return;
+  GUIDES[e.g].steps.forEach(function(st){ var k2=gKey(e,st[0]); if(!isNA(k2)) S.checks[k2]=true; }); rerender(); },true);
 var rendering=false;
 function render(){
   if(rendering){ setTimeout(render,0); return; }
