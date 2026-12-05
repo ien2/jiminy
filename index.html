@@ -601,6 +601,9 @@ dl.emo dd{margin:0;align-self:center}
 
 .gall{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px}
 .gall.hint{border-style:solid;background:var(--jg-soft);border-color:transparent}
+
+.avatar.plan{--kc:#a9d23a;background:#a9d23a;color:#1e2a12}
+a.scorekid{text-decoration:none;color:inherit}
 </style>
 </head>
 <body>
@@ -1956,7 +1959,7 @@ function scoreRing(v,size){ size=size||64; var r=size/2-5, c=2*Math.PI*r, p=v==n
 function scoreCard(){
   var rv=lastReview(), fs=familyScore(rv), d=rv?daysSince(rv.date):null, prev=(S.reviews||[]).slice().sort(function(a,b){return a.date<b.date?1:-1;})[1];
   var trend=prev?fs-(prev.scores&&prev.scores.family!=null?prev.scores.family:fs):null;
-  return '<section class="card scorecard"><div class="scorehead">'+scoreRing(fs,84)+'<div><span class="kicker">Score numérique de la famille</span><h2>'+esc(scoreLabel(fs))+'</h2><p class="small muted">Réglages faits ou assumés, essentiels de chaque âge, et réponses au dernier point numérique.'+(trend!=null&&trend!==0?' <b>'+(trend>0?'+':'')+trend+'</b> depuis le point précédent.':'')+'</p></div></div>'+
+  return '<section class="card scorecard"><div class="scorehead">'+scoreRing(fs,84)+'<div><span class="kicker">Score numérique de la famille</span><h2>'+esc(scoreLabel(fs))+'</h2><p class="small muted">Chaque membre, plus la mise en place de la famille : réglages faits ou assumés, essentiels de chaque âge, comptes des parents et réponses au dernier point numérique.'+(trend!=null&&trend!==0?' <b>'+(trend>0?'+':'')+trend+'</b> depuis le point précédent.':'')+'</p></div></div>'+
     '<div class="scorekids">'+S.kids.map(function(k){ var v=kidScore100(k,rv); return '<button type="button" class="scorekid" data-act="goto-kid" data-kid="'+k.id+'">'+avatar(k,"sm")+'<span>'+esc(k.name)+'</span><b>'+(v==null?'–':v)+'</b></button>'; }).join("")+'<span class="scorekid static">'+svgIcon("users")+'<span>Parents</span><b>'+parentScore(rv)+'</b></span></div>'+
     '<div class="toolbar"><a class="btn" href="#famille" data-act="review-start">'+(rv?'Faire le point numérique':'Faire un premier point numérique')+'</a><span class="small muted">'+(rv?'Dernier point : '+(d===0?'aujourd\'hui':'il y a '+plural(d,"jour"))+(d>30?' · c\'est le moment d\'en refaire un':''):'Environ 20 minutes, en famille, une fois par mois.')+'</span></div></section>';
 }
@@ -2194,20 +2197,20 @@ var REVIEW_PARENT1=[
 ];
 function rvParentAns(rv,p){ if(!rv) return null; if(rv.parents) return rv.parents[p.id]||null; return rv.parent||null; }
 function ansPct(a){ if(!a) return null; var ks=Object.keys(a).filter(function(q){return a[q]!=null;}); if(!ks.length) return null; return 100*ks.reduce(function(s,q){return s+(+a[q]);},0)/(2*ks.length); }
+function planPct(){ var tot=planTotals(); return tot.t?Math.round(100*tot.n/tot.t):null; }
 function parentScoreOf(p,rv){
-  var tot=planTotals(), cfg=tot.t?100*tot.n/tot.t:null, pre="parent:"+p.id;
-  var parts=[PARENT.filter(function(x){return resolved(pre+":"+x[0]);}).length/PARENT.length*100];
-  if(cfg!=null) parts.push(cfg); var ap=ansPct(rvParentAns(rv,p)); if(ap!=null) parts.push(ap);
-  if(!p.done) parts.push(0);
+  var pre="parent:"+p.id;
+  var parts=[PARENT.filter(function(x){return resolved(pre+":"+x[0]);}).length/PARENT.length*100, p.done?100:0];
+  var ap=ansPct(rvParentAns(rv,p)); if(ap!=null) parts.push(ap);
   return Math.round(parts.reduce(function(a,b){return a+b;},0)/parts.length);
 }
 parentScore=function(rv){ var ps=parentsList(); if(!ps.length) return 0; return Math.round(ps.reduce(function(s,p){return s+parentScoreOf(p,rv);},0)/ps.length); };
-familyScore=function(rv){ rv=rv||lastReview(); var vals=S.kids.map(function(k){return kidScore100(k,rv);}).filter(function(v){return v!=null;}); parentsList().forEach(function(p){ vals.push(parentScoreOf(p,rv)); }); if(!vals.length) return null; return Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length); };
+familyScore=function(rv){ rv=rv||lastReview(); var vals=S.kids.map(function(k){return kidScore100(k,rv);}).filter(function(v){return v!=null;}); parentsList().forEach(function(p){ vals.push(parentScoreOf(p,rv)); }); var pp=planPct(); if(pp!=null) vals.push(pp); if(!vals.length) return null; return Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length); };
 var _scoreCard=scoreCard;
 scoreCard=function(){
   var h=_scoreCard(), rv=lastReview(), i=h.indexOf('<span class="scorekid static">'), j=h.indexOf('</div>',i);
   if(i<0) return h;
-  return h.slice(0,i)+parentsList().map(function(p){ return '<button type="button" class="scorekid" data-act="p-edit" data-p="'+p.id+'" title="Questionnaire de '+esc(p.name)+'">'+pAvatar(p)+'<span>'+esc(p.name)+'</span><b>'+parentScoreOf(p,rv)+'</b></button>'; }).join("")+h.slice(j);
+  return h.slice(0,i)+parentsList().map(function(p){ return '<button type="button" class="scorekid" data-act="p-edit" data-p="'+p.id+'" title="Questionnaire de '+esc(p.name)+'">'+pAvatar(p)+'<span>'+esc(p.name)+'</span><b>'+parentScoreOf(p,rv)+'</b></button>'; }).join("")+(planPct()!=null?'<a class="scorekid" href="#guides" title="Plan de mise en place de la famille"><span class="avatar sm plan" aria-hidden="true">✓</span><span>Mise en place</span><b>'+planPct()+'</b></a>':'')+h.slice(j);
 };
 var _reviewForm=reviewForm;
 reviewForm=function(){
