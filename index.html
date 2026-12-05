@@ -589,6 +589,12 @@ dl.emo{display:grid;grid-template-columns:4.2em 1fr;gap:6px 10px;margin:0;font-s
 dl.emo dt{font-size:1.2rem;white-space:nowrap;line-height:1.2;text-align:center}
 dl.emo dd{margin:0;align-self:center}
 .agefilter{margin:4px 0 14px;align-items:center}
+
+.memtabs{align-items:center}
+.memsep{width:1px;align-self:stretch;background:var(--line);margin:4px 4px}
+.kidtab.addmem{display:inline-flex;gap:6px;align-items:center;padding:8px 16px;border:1px dashed var(--line);border-radius:999px;background:transparent;color:var(--muted);text-decoration:none;font-weight:600}
+.kidtab.addmem svg{width:18px;height:18px}
+.kchip.par .avatar{outline:2px solid var(--surface);box-shadow:0 0 0 3px var(--line)}
 </style>
 </head>
 <body>
@@ -1730,8 +1736,8 @@ function viewEnfants(){
   var out=(S.kids.length>1?kidTabs(false):'')+kidHero(k)+
     subnav("kid",[["ecrans","Son équipement","phone",act.length],["afaire","À faire","doc",nTodo],["acces","Où il y accède","browser"]],ks);
   if(ks==="ecrans"){
-    out+='<section class="card"><div class="toolbar" style="justify-content:space-between"><p class="small muted" style="flex:1;min-width:220px">Touchez une ligne pour tout régler au même endroit : statut, réglages, compte, accès.</p><button type="button" data-act="lib-open" data-kid="'+k.id+'">'+svgIcon("plus")+'Ajouter depuis la bibliothèque</button></div>'+
-      (act.length?FAMS.map(function(f){ var its=act.filter(function(it){return famOf(it)===f[0];}); if(!its.length) return ""; return '<div class="rowgroup"><span class="kicker">'+f[1]+'</span><div class="acclist">'+its.map(function(it){return kidRow(it,k);}).join("")+'</div></div>'; }).join(""):'<p class="small" style="margin-top:12px">Rien pour l\'instant. Ajoutez ses appareils, ses comptes et ses apps depuis la bibliothèque.</p>')+
+    out+='<section class="card"><div class="toolbar" style="justify-content:space-between"><p class="small muted" style="flex:1;min-width:220px">Touchez une ligne pour tout régler au même endroit : statut, réglages, compte, accès.</p><button type="button" data-act="lib-open" data-kid="'+k.id+'">'+svgIcon("plus")+'Ajouter depuis le catalogue</button></div>'+
+      (act.length?FAMS.map(function(f){ var its=act.filter(function(it){return famOf(it)===f[0];}); if(!its.length) return ""; return '<div class="rowgroup"><span class="kicker">'+f[1]+'</span><div class="acclist">'+its.map(function(it){return kidRow(it,k);}).join("")+'</div></div>'; }).join(""):'<p class="small" style="margin-top:12px">Rien pour l\'instant. Ajoutez ses appareils, ses comptes et ses apps depuis le catalogue.</p>')+
       (no.length?'<div class="rowgroup"><span class="kicker">Décidé : pas pour l\'instant</span><div class="acclist">'+no.map(function(it){return kidRow(it,k);}).join("")+'</div></div>':'')+'</section>';
   } else if(ks==="afaire"){
     out+='<section class="card"><h3>Pour ses appareils et ses apps</h3>'+todoList(k)+'</section>'+
@@ -1754,7 +1760,7 @@ function libPicker(k){
   return '<button type="button" class="quiet close" data-act="close">Fermer</button><h2 id="dlg-title">Ajouter pour '+esc(k.name)+'</h2><p class="small muted">Touchez ce qu\'il ou elle utilise. Vous préciserez ensuite le statut et les réglages.</p>'+
     '<label class="f" for="lq">Chercher<input type="search" id="lq" value="'+esc(UI.lq||"")+'" placeholder="ex. WhatsApp, iPad, Gmail…" autocomplete="off"></label>'+
     (UI.libMsg?'<p class="small okline">'+esc(UI.libMsg)+'</p>':'')+
-    FAMS.map(function(f){ var its=list.filter(function(it){return famOf(it)===f[0];}); if(!its.length) return ""; return '<section><span class="kicker">'+f[1]+'</span><div class="pickgrid">'+its.map(function(it){ return '<button type="button" class="pick" data-act="lib-pick" data-item="'+it.id+'" data-kid="'+k.id+'">'+iconFor(it)+'<span>'+esc(it.name)+(it.age&&ageOf(k)<it.age?'<small class="flag">'+it.age+' ans min.</small>':'')+'</span></button>'; }).join("")+'</div></section>'; }).join("")+
+    FAMS.map(function(f){ var its=list.filter(function(it){return famOf(it)===f[0];}); if(!its.length) return ""; return '<section><span class="kicker">'+f[1]+'</span><div class="pickgrid">'+its.map(function(it){ return '<button type="button" class="pick" data-act="lib-pick" data-item="'+it.id+'" data-kid="'+k.id+'">'+iconFor(it)+'<span>'+esc(it.name)+(it.age&&ageOf(k)!=null&&ageOf(k)<it.age?'<small class="flag">'+it.age+' ans min.</small>':'')+'</span></button>'; }).join("")+'</div></section>'; }).join("")+
     (list.length?'':'<p class="small muted">Rien ne correspond.</p>')+
     '<div class="toolbar"><button type="button" class="ghost" data-act="new-item">Il manque quelque chose ? Créer un élément</button></div>';
 }
@@ -1785,9 +1791,9 @@ function viewGuides(){
   if(hits) return nav+head+'<section class="card"><h2>'+plural(hits.length,"résultat")+'</h2>'+(hits.length?'<div class="items" style="gap:6px">'+hits.map(function(h){ return h.ref==="h"?'<p class="small"><span class="pill plain">'+h.k+'</span> '+esc(h.t)+'</p>':'<button type="button" class="hit" data-act="open" data-ref="'+esc(h.ref)+'"><span class="pill plain">'+h.k+'</span> '+esc(h.t)+'</button>'; }).join("")+'</div>':'<p class="muted small">Rien trouvé. Essayez un autre mot.</p>')+'</section>';
   if(gs==="aide") return nav+head+helpCard();
   if(gs==="situations"){
-    var fit=USAGES.filter(usageFits), other=USAGES.filter(function(x){return !usageFits(x);});
+    var fit=USAGES.filter(function(x){return !x.adult&&usageFits(x);}), other=USAGES.filter(function(x){return !x.adult&&!usageFits(x);}), adl=USAGES.filter(function(x){return x.adult;});
     var cards=function(list){ return '<div class="grid g3">'+list.map(function(x){ return '<button type="button" class="ucard" data-act="open" data-ref="u:'+x.id+'"><b>'+esc(x.t)+'</b><span class="small muted">'+esc(x.intro)+'</span></button>'; }).join("")+'</div>'; };
-    return nav+head+'<section class="grid" style="gap:12px"><h2>Pour l\'âge de vos enfants</h2>'+cards(fit)+'</section>'+(other.length?'<details class="card"><summary><b>Pour plus tard ('+other.length+')</b></summary><div style="margin-top:12px">'+cards(other)+'</div></details>':'');
+    return nav+head+'<section class="grid" style="gap:12px"><h2>Pour l\'âge de vos enfants</h2>'+cards(fit)+'</section>'+(typeof adl!=="undefined"&&adl.length?'<section class="grid" style="gap:12px;margin-top:18px"><h2>Pour vous, les parents</h2>'+cards(adl)+'</section>':'')+(other.length?'<details class="card"><summary><b>Pour plus tard ('+other.length+')</b></summary><div style="margin-top:12px">'+cards(other)+'</div></details>':'');
   }
   return nav+head+viewConfigurer()+
     '<section class="card"><h2>Vos comptes de parent</h2><p class="small muted">Le socle de tout le reste.</p>'+progressBar(PARENT.filter(function(x){return S.checks["parent:"+x[0]];}).length,PARENT.length)+checklist(PARENT,"parent")+'</section>';
@@ -2072,9 +2078,9 @@ function viewGuides(){
   if(gs==="lexique"){ var L=LEX.slice().sort(function(a,b){return a.t.localeCompare(b.t,"fr");});
     return nav+head+'<section class="card"><h2>Lexique</h2><p class="small muted">Les mots soulignés en pointillés dans Jiminy renvoient ici : touchez-les pour une explication rapide.</p><dl class="lex">'+L.map(function(l){ return '<div id="lex-'+l.id+'"'+(UI.lexHi===l.id?' class="hi"':'')+'><dt>'+esc(l.t)+'</dt><dd>'+esc(l.d)+'</dd></div>'; }).join("")+'</dl></section>'; }
   if(gs==="conseils"){
-    var fit=USAGES.filter(usageFits), other=USAGES.filter(function(x){return !usageFits(x);});
+    var fit=USAGES.filter(function(x){return !x.adult&&usageFits(x);}), other=USAGES.filter(function(x){return !x.adult&&!usageFits(x);}), adl=USAGES.filter(function(x){return x.adult;});
     var cards=function(list){ return '<div class="grid g3">'+list.map(function(x){ return '<button type="button" class="ucard" data-act="open" data-ref="u:'+x.id+'"><b>'+esc(x.t)+'</b><span class="small muted">'+esc(x.intro)+'</span><span class="tiny muted">'+x.a[0]+' à '+x.a[1]+' ans</span></button>'; }).join("")+'</div>'; };
-    return nav+head+'<section class="grid" style="gap:12px"><h2>Pour l\'âge de vos enfants</h2>'+cards(fit)+'</section>'+(other.length?'<details class="card"><summary><b>Pour plus tard ('+other.length+')</b></summary><div style="margin-top:12px">'+cards(other)+'</div></details>':'');
+    return nav+head+'<section class="grid" style="gap:12px"><h2>Pour l\'âge de vos enfants</h2>'+cards(fit)+'</section>'+(typeof adl!=="undefined"&&adl.length?'<section class="grid" style="gap:12px;margin-top:18px"><h2>Pour vous, les parents</h2>'+cards(adl)+'</section>':'')+(other.length?'<details class="card"><summary><b>Pour plus tard ('+other.length+')</b></summary><div style="margin-top:12px">'+cards(other)+'</div></details>':'');
   }
   return nav+head+viewConfigurer()+
     '<section class="card"><h2>Vos comptes de parent</h2><p class="small muted">Le socle de tout le reste.</p>'+progressBar(PARENT.filter(function(x){return resolved("parent:"+x[0]);}).length,PARENT.length)+checklist(PARENT,"parent")+'</section>';
@@ -2323,10 +2329,11 @@ viewGuides=function(){
   var h=_viewGuides2(); if(gs!=="conseils") return h;
   var kids=S.kids.filter(function(k){return ageOf(k)!=null;}); if(!kids.length) return h;
   var sel=UI.cAge||"all", k=kid(sel);
-  var chips='<div class="pills agefilter" role="group" aria-label="Filtrer par enfant"><span class="tiny muted">Pour :</span><button type="button" class="chip" data-act="c-age" data-v="all" aria-pressed="'+(sel==="all")+'">Toute la famille</button>'+kids.map(function(k2){ return '<button type="button" class="chip" data-act="c-age" data-v="'+esc(k2.id)+'" aria-pressed="'+(sel===k2.id)+'">'+esc(k2.name)+' · '+ageOf(k2)+' ans</button>'; }).join("")+'</div>';
+  var chips='<div class="pills agefilter" role="group" aria-label="Filtrer par enfant"><span class="tiny muted">Pour :</span><button type="button" class="chip" data-act="c-age" data-v="all" aria-pressed="'+(sel==="all")+'">Toute la famille</button>'+kids.map(function(k2){ return '<button type="button" class="chip" data-act="c-age" data-v="'+esc(k2.id)+'" aria-pressed="'+(sel===k2.id)+'">'+esc(k2.name)+' · '+ageOf(k2)+' ans</button>'; }).join("")+parentsList().map(function(p){ return '<button type="button" class="chip" data-act="c-age" data-v="'+esc(p.id)+'" aria-pressed="'+(sel===p.id)+'">'+esc(p.name)+' · parent</button>'; }).join("")+'</div>';
   var i=h.indexOf('<section class="grid" style="gap:12px"><h2>Pour l\'âge de vos enfants</h2>'); if(i<0) return h;
   if(!k) return h.slice(0,i)+chips+h.slice(i);
-  var a=ageOf(k), fit=USAGES.filter(function(x){return fitsAge(x,a);}), later=USAGES.filter(function(x){return x.a[0]>a;}), past=USAGES.filter(function(x){return x.a[1]<a;});
+  if(k.isParent) return h.slice(0,i)+chips+memberConseils(k);
+  var a=ageOf(k), fit=USAGES.filter(function(x){return !x.adult&&fitsAge(x,a);}), later=USAGES.filter(function(x){return !x.adult&&x.a[0]>a;}), past=USAGES.filter(function(x){return !x.adult&&x.a[1]<a;});
   var cards=function(list){ return '<div class="grid g3">'+list.map(function(x){ return '<button type="button" class="ucard" data-act="open" data-ref="u:'+x.id+'"><b>'+esc(x.t)+'</b><span class="small muted">'+esc(x.intro)+'</span><span class="tiny muted">'+x.a[0]+' à '+x.a[1]+' ans</span></button>'; }).join("")+'</div>'; };
   return h.slice(0,i)+chips+'<section class="grid" style="gap:12px"><h2>Pour '+esc(k.name)+', '+a+' ans ('+fit.length+')</h2>'+cards(fit)+'</section>'+(later.length?'<details class="card"><summary><b>Plus tard pour '+esc(k.name)+' ('+later.length+')</b></summary><div style="margin-top:12px">'+cards(later)+'</div></details>':'')+(past.length?'<details class="card"><summary><b>Pour les plus petits ('+past.length+')</b></summary><div style="margin-top:12px">'+cards(past)+'</div></details>':'');
 };
@@ -2345,6 +2352,167 @@ migrateParents=function(){
     added=true; });
   if(added){ syncParent(); setTimeout(function(){ try{ save(); }catch(e){} },0); }
 };
+
+/* Conseils pour les parents eux-mêmes */
+[{id:"montrer-exemple",t:"Montrer l'exemple avec ses propres écrans",a:[18,99],adult:true,
+  intro:"Les enfants copient ce qu'ils voient bien plus que ce qu'on leur dit. Nos propres habitudes (téléphone à table, notifications, tard le soir) sont le premier message qu'ils reçoivent.",
+  doo:["Choisir deux ou trois moments sans téléphone pour toute la famille, adultes compris (repas, trajet, coucher)","Dire à voix haute quand on utilise son téléphone et pourquoi : « Je réponds à un message du travail et je pose le téléphone »","Activer soi-même un temps d'arrêt le soir et le montrer","Couper les notifications non essentielles sur son propre téléphone","Accepter que les enfants vous rappellent la règle"],
+  talk:["« Toi aussi tu peux me dire quand je suis trop sur mon téléphone. »"],
+  tools:["g:apple","g:fl-android"]},
+ {id:"securite-parent",t:"Protéger ses propres comptes",a:[18,99],adult:true,
+  intro:"Tout le contrôle parental repose sur les comptes des parents. Si votre compte Apple, Google ou Microsoft est piraté, les réglages des enfants le sont aussi.",
+  doo:["Activer la double authentification sur vos comptes Apple, Google, Microsoft et sur votre messagerie","Utiliser un gestionnaire de mots de passe plutôt que le même mot de passe partout","Choisir un code Temps d'écran ou Family Link différent de vos autres codes, et ne pas le taper devant les enfants","Laisser les mises à jour automatiques sur vos appareils","Vérifier une fois par an les appareils connectés à vos comptes"],
+  ifh:["Compte piraté : changer le mot de passe depuis un appareil sûr, déconnecter les autres appareils, prévenir vos contacts","Aide et conseils : cybermalveillance.gouv.fr"],
+  tools:["i:compte-apple","i:compte-google","i:compte-microsoft"]},
+ {id:"photos-enfants",t:"Publier des photos de ses enfants",a:[18,99],adult:true,
+  intro:"Une photo publiée peut circuler longtemps et loin. Les enfants ont un droit à l'image, que les parents protègent ensemble, et ils apprécient souvent qu'on leur demande leur avis.",
+  doo:["Demander l'accord de l'enfant dès qu'il est en âge de le donner","Privilégier un partage privé (album familial, groupe restreint) plutôt qu'un compte public","Éviter les photos qui identifient l'école, le domicile ou un lieu habituel","Ne jamais publier de photo de l'enfant dénudé, même petit","Se mettre d'accord entre parents, y compris quand les enfants vivent dans deux maisons"],
+  talk:["« Je peux envoyer cette photo à mamie ? Et la mettre sur mon profil ? »"],
+  tools:[]},
+ {id:"arnaques-parents",t:"Les arnaques qui visent les parents",a:[18,99],adult:true,
+  intro:"Certaines arnaques ciblent précisément les parents : un message d'un « enfant » qui a changé de numéro et a besoin d'argent, un faux colis, un faux conseiller bancaire, un faux service de garde.",
+  doo:["Avant tout virement demandé par message, appeler l'enfant sur son numéro habituel","Convenir en famille d'un mot de passe ou d'une question à poser en cas de doute","Ne jamais donner un code reçu par SMS à quelqu'un qui vous appelle","Se méfier de l'urgence : c'est le ressort de presque toutes les arnaques"],
+  ifh:["Argent envoyé : prévenir sa banque immédiatement, puis porter plainte","Signaler un SMS frauduleux au 33700","Aide : cybermalveillance.gouv.fr"],
+  tools:[]},
+ {id:"tenir-duree",t:"Tenir dans la durée, sans s'épuiser",a:[18,99],adult:true,
+  intro:"Les réglages ne sont jamais finis : nouvelles apps, anniversaires, changements d'école. Mieux vaut un petit rendez-vous régulier qu'une grande remise à plat épuisante.",
+  doo:["Fixer un point numérique mensuel de vingt minutes, avec les enfants","Lire les rapports hebdomadaires en diagonale, sans chercher à tout contrôler","Se répartir les sujets entre parents","Accepter de ne pas tout cocher : un choix assumé vaut mieux qu'un réglage subi"],
+  tools:[]}
+].forEach(function(x){ if(!USAGES.some(function(y){return y.id===x.id;})) USAGES.push(x); });
+FAQ.push(["Et nous, parents, on fait comment ?","Commencez par vos propres comptes (double authentification, code Temps d'écran secret) : tout le reste en dépend. Puis choisissez deux moments sans téléphone pour toute la famille. Chaque parent a sa page dans Famille, avec ses conseils.","montrer-exemple"]);
+
+/* ==== Membres : enfants et parents au même niveau ==== */
+function parentMember(p){ return {id:p.id,name:p.name,color:PCOLORS[parentsList().indexOf(p)%PCOLORS.length],isParent:true,year:null}; }
+var _kidOnly=kid;
+kid=function(id){ var k=_kidOnly(id); if(k) return k; var p=(S&&S.parents)?parentById(id):null; return p?parentMember(p):undefined; };
+kidSel=function(){ if(UI.kidSel && _kidOnly(UI.kidSel)) return UI.kidSel; return S.kids.length===1?S.kids[0].id:""; };
+function allMembers(){ return S.kids.concat(parentsList().map(parentMember)); }
+function memSel(){ var id=UI.memSel; if(id && kid(id)) return id; if(UI.kidSel && _kidOnly(UI.kidSel)) return UI.kidSel; var me=meParent(); return S.kids.length?S.kids[0].id:(me?me.id:(parentsList()[0]||{}).id); }
+var ADULT_AGE=40;
+function memberAge(m){ return m.isParent?ADULT_AGE:ageOf(m); }
+function memberTabs(sel){
+  var tab=function(m){ var sub, extra="";
+    if(m.isParent){ var p=parentById(m.id), me=meParent(); sub=(me&&me.id===m.id?'vous · ':'')+'parent'; if(p&&!p.done) extra='<span class="badge" title="Questionnaire à remplir">!</span>'; }
+    else { sub=ageOf(m)+' ans'; var w=todos(m).filter(function(x){return x.warn;}).length, rq=pendingRequests(m.id).length; extra=(w?'<span class="badge warn" title="Alertes">'+w+'</span>':'')+(rq?'<span class="badge" title="Demandes">'+rq+'</span>':''); }
+    return '<button type="button" role="tab" class="kidtab" aria-selected="'+(sel===m.id)+'" data-act="mem-sel" data-kid="'+m.id+'">'+avatar(m)+'<span>'+esc(m.name)+'<small>'+sub+'</small></span>'+extra+'</button>'; };
+  var ps=parentsList().map(parentMember);
+  return '<div class="kidtabs memtabs" role="tablist" aria-label="Choisir un membre de la famille">'+S.kids.map(tab).join("")+(ps.length?'<span class="memsep" aria-hidden="true"></span>'+ps.map(tab).join(""):'')+'<a class="kidtab addmem" href="#reglages">'+svgIcon("plus")+'<span>Ajouter</span></a></div>';
+}
+function memberRow(it,m){
+  var x=u(it.id,m.id), key=m.id+":"+it.id, open=UI.accOpen===key, sid="rs-"+it.id+"-"+m.id, nid="rn-"+it.id+"-"+m.id;
+  var body='<div class="rowbody"><div class="toolbar"><label for="'+sid+'" class="hide">Statut</label><select id="'+sid+'" data-status="1" data-item="'+it.id+'" data-kid="'+m.id+'">'+rowStatusOpts(it).filter(function(s){return s[0]!=="discussion";}).map(function(s){ return '<option value="'+s[0]+'"'+(x.s===s[0]?' selected':'')+'>'+s[1]+'</option>'; }).join("")+'</select>'+
+    '<button type="button" class="ghost" data-act="open-item" data-item="'+it.id+'">Voir la fiche</button><button type="button" class="quiet" data-act="lib-remove" data-item="'+it.id+'" data-kid="'+m.id+'">'+(UI.arm===key?'Confirmer : retirer':'Retirer de sa liste')+'</button></div>'+
+    '<label class="f" for="'+nid+'">Note<input type="text" id="'+nid+'" data-note="1" data-item="'+it.id+'" data-kid="'+m.id+'" value="'+esc(x.note||"")+'" placeholder="ex. compte partagé, abonnement, réglage fait"></label></div>';
+  var kids=S.kids.filter(function(k){ var s=u(it.id,k.id).s; return s==="utilise"||s==="discussion"; }).map(function(k){return k.name;});
+  return '<details class="accrow" data-acc="'+esc(key)+'"'+(open?' open':'')+'><summary>'+iconFor(it)+'<span class="un"><b>'+esc(it.name)+'</b><small>'+esc((x.note?x.note+" · ":"")+(kids.length?'Aussi chez '+kids.join(", "):(famOf(it)==="app"?typeLabel(it.type):famLabel(famOf(it)))))+'</small></span><span class="pills">'+(x.s==="non"?'<span class="pill plain">Pas pour l\'instant</span>':'')+'</span></summary>'+body+'</details>';
+}
+function usageCards(list){ return '<div class="grid g3">'+list.map(function(x){ return '<button type="button" class="ucard" data-act="open" data-ref="u:'+x.id+'"><b>'+esc(x.t)+'</b><span class="small muted">'+esc(x.intro)+'</span><span class="tiny muted">'+(x.adult?'Pour les parents':x.a[0]+' à '+x.a[1]+' ans')+'</span></button>'; }).join("")+'</div>'; }
+function memberConseils(m){
+  if(m.isParent){
+    var mine=USAGES.filter(function(x){return x.adult;}), ages=kidAges();
+    var forKids=USAGES.filter(function(x){ return !x.adult && ages.some(function(a){return a>=x.a[0]&&a<=x.a[1];}); });
+    return '<section class="grid" style="gap:12px"><h2>Pour vous, '+esc(m.name)+'</h2>'+usageCards(mine)+'</section>'+(forKids.length?'<section class="grid" style="gap:12px;margin-top:18px"><h2>Pour accompagner vos enfants ('+forKids.length+')</h2>'+usageCards(forKids)+'</section>':'');
+  }
+  var a=ageOf(m), fit=USAGES.filter(function(x){return !x.adult && a>=x.a[0]&&a<=x.a[1];}), later=USAGES.filter(function(x){return !x.adult && x.a[0]>a;});
+  return '<section class="grid" style="gap:12px"><h2>Pour '+esc(m.name)+', '+a+' ans ('+fit.length+')</h2>'+usageCards(fit)+'</section>'+(later.length?'<details class="card"><summary><b>Plus tard ('+later.length+')</b></summary><div style="margin-top:12px">'+usageCards(later)+'</div></details>':'');
+}
+function parentHero(m){
+  var p=parentById(m.id), me=meParent(), pre="parent:"+m.id, n=PARENT.filter(function(x){return resolved(pre+":"+x[0]);}).length, eq=kidItems(m).filter(function(it){return u(it.id,m.id).s==="utilise";}).length;
+  return '<section class="card kid" style="--kc:'+esc(m.color)+'"><div class="kidbar">'+avatar(m,"lg")+'<div class="grow"><h2>'+esc(m.name)+'</h2><span class="small muted">Parent'+(me&&me.id===m.id?' · c\'est vous':'')+(p&&p.email?' · '+esc(p.email):'')+'</span><div class="tiny muted" style="margin-top:6px">Sécurité de ses comptes</div>'+progressBar(n,PARENT.length)+'</div>'+
+    '<div class="toolbar">'+(p&&!p.done?'<button type="button" data-act="mem-sub" data-v="questionnaire">Remplir son questionnaire</button>':'<span class="pill ok">Questionnaire rempli</span>')+'<span class="small muted">'+(eq?eq+' appareil'+(eq>1?'s':'')+' et app'+(eq>1?'s':''):'Aucun appareil déclaré')+'</span></div></div></section>';
+}
+viewEnfants=function(){
+  var mems=allMembers();
+  if(!mems.length) return '<section class="card"><h2>La famille</h2><p class="small">Ajoutez votre premier enfant.</p><div class="toolbar"><a class="btn" href="#reglages">Ajouter un enfant</a></div></section>';
+  var id=memSel(), m=kid(id); UI.memSel=id; if(!m.isParent) UI.kidSel=id;
+  var out=memberTabs(id);
+  if(m.isParent){
+    UI.pSel=m.id;
+    var ms=subOf("mem","ecrans",["ecrans","securite","questionnaire","conseils"]), items=kidItems(m);
+    var pre="parent:"+m.id, n=PARENT.filter(function(x){return resolved(pre+":"+x[0]);}).length;
+    out+=parentHero(m)+subnav("mem",[["ecrans","Son équipement","phone",items.filter(function(it){return u(it.id,m.id).s!=="non";}).length],["securite","Sa sécurité","shield",PARENT.length-n],["questionnaire","Questionnaire","doc"],["conseils","Conseils","heart",USAGES.filter(function(x){return x.adult;}).length]],ms);
+    if(ms==="ecrans") out+='<section class="card"><div class="toolbar" style="justify-content:space-between"><p class="small muted" style="flex:1;min-width:220px">Les appareils, comptes et apps de '+esc(m.name)+'. Ceux déclarés dans son questionnaire s\'ajoutent tout seuls.</p><button type="button" data-act="lib-open" data-kid="'+m.id+'">'+svgIcon("plus")+'Ajouter</button></div>'+
+      (items.length?FAMS.map(function(f){ var its=items.filter(function(it){return famOf(it)===f[0];}); if(!its.length) return ""; return '<div class="rowgroup"><span class="kicker">'+f[1]+'</span><div class="acclist">'+its.map(function(it){return memberRow(it,m);}).join("")+'</div></div>'; }).join(""):'<p class="small" style="margin-top:12px">Rien pour l\'instant.</p>')+'</section>';
+    else if(ms==="securite") out+='<section class="card"><h3>La sécurité de ses comptes</h3><p class="small muted">Le socle de tout le reste : chaque parent coche pour lui-même.</p>'+progressBar(n,PARENT.length)+checklist(PARENT,pre)+'</section>';
+    else if(ms==="questionnaire") out+='<section class="card">'+questionsHtml()+'<div class="toolbar"><button type="button" class="btn" data-act="pq-save">Enregistrer</button></div></section>';
+    else out+=memberConseils(m);
+    return out;
+  }
+  var k=m, bp=bandProgress(k), items2=kidItems(k), act=items2.filter(function(it){return u(it.id,k.id).s!=="non";}), no=items2.filter(function(it){return u(it.id,k.id).s==="non";});
+  var nTodo=todos(k).length+(bp.t-bp.n), ks=subOf("kid","ecrans",["ecrans","afaire","acces","conseils"]);
+  out+=kidHero(k)+subnav("kid",[["ecrans","Son équipement","phone",act.length],["afaire","À faire","doc",nTodo],["acces","Où il y accède","browser"],["conseils","Conseils","heart",USAGES.filter(function(x){var a=ageOf(k);return !x.adult&&a>=x.a[0]&&a<=x.a[1];}).length]],ks);
+  if(ks==="ecrans"){
+    out+='<section class="card"><div class="toolbar" style="justify-content:space-between"><p class="small muted" style="flex:1;min-width:220px">Touchez une ligne pour tout régler au même endroit : statut, réglages, compte, accès.</p><button type="button" data-act="lib-open" data-kid="'+k.id+'">'+svgIcon("plus")+'Ajouter</button></div>'+
+      (act.length?FAMS.map(function(f){ var its=act.filter(function(it){return famOf(it)===f[0];}); if(!its.length) return ""; return '<div class="rowgroup"><span class="kicker">'+f[1]+'</span><div class="acclist">'+its.map(function(it){return kidRow(it,k);}).join("")+'</div></div>'; }).join(""):'<p class="small" style="margin-top:12px">Rien pour l\'instant. Ajoutez ses appareils, ses comptes et ses apps.</p>')+
+      (no.length?'<div class="rowgroup"><span class="kicker">Décidé : pas pour l\'instant</span><div class="acclist">'+no.map(function(it){return kidRow(it,k);}).join("")+'</div></div>':'')+'</section>';
+  } else if(ks==="afaire"){
+    out+='<section class="card"><h3>Pour ses appareils et ses apps</h3>'+todoList(k)+'</section>'+
+      '<section class="card"><h3>Les essentiels pour son âge</h3><p class="small muted">'+esc(bp.b.key)+'</p>'+progressBar(bp.n,bp.t)+checklist(bp.b.items,k.id)+'</section>';
+  } else if(ks==="acces") out+=accountsView(k);
+  else out+=memberConseils(k);
+  return out;
+};
+kidToggles=function(it){
+  return '<div class="kadd">'+allMembers().map(function(k){ var on=inList(it,k), st=u(it.id,k.id).s, key=k.id+":"+it.id; return '<button type="button" class="kchip'+(on&&st!=="non"?' on':'')+(st==="non"?' no':'')+(k.isParent?' par':'')+'" data-act="lib-toggle" data-item="'+it.id+'" data-kid="'+k.id+'" aria-pressed="'+on+'" title="'+(on?'Retirer pour ':'Ajouter pour ')+esc(k.name)+'">'+avatar(k,"sm")+'<span class="kn">'+(UI.arm===key?'Retirer ?':esc(k.name))+'</span>'+(st==="non"?'<span class="tiny">pas pour l\'instant</span>':'<span aria-hidden="true">'+(on?'✓':'+')+'</span>')+'</button>'; }).join("")+'</div>';
+};
+var _viewBib=viewBibliotheque;
+viewBibliotheque=function(){
+  var h=_viewBib();
+  h=h.replace("Dans toute la bibliothèque.","Dans tout le catalogue.").replace("Touchez un nom pour sa fiche, un prénom pour l'ajouter à sa liste.","Touchez un nom pour sa fiche, un prénom pour l'ajouter à son équipement, enfant ou parent.");
+  return h;
+};
+/* « l'utilise aussi » se déduit de l'équipement du parent */
+proleOpts=function(k){ return [["","—"],["contact","Échange avec "+k.name+" dessus"],["voit","Voit son activité"],["gere","Gère les réglages"]]; };
+parentLinks=function(it,k,forKid){
+  var x=u(it.id,k.id)||{}, out=[];
+  parentsList().forEach(function(p){ var parts=[], own=u(it.id,p.id)||{};
+    if(own.s==="utilise") parts.push(forKid?"l'utilise aussi":"l'utilise aussi");
+    var r=x["p_"+p.id]; if(r&&r!=="aussi"){ var t=(forKid?PROLE_KID:PROLE_TXT)[r]; if(t) parts.push(t.replace("{k}",k.name)); }
+    if(parts.length) out.push('<b>'+esc(p.name)+'</b> '+esc(parts.join(", "))); });
+  return out;
+};
+function migrateMembers(){
+  if(!S||!S.use||!Array.isArray(S.parents)||S._memV>=1) return;
+  Object.keys(S.use).forEach(function(it){ var m=S.use[it]||{}; Object.keys(m).forEach(function(kid2){ var x=m[kid2]||{}; Object.keys(x).forEach(function(f){ if(f.indexOf("p_")===0 && x[f]==="aussi"){ var pid2=f.slice(2); if(!m[pid2]||!m[pid2].s) m[pid2]={s:"utilise"}; delete x[f]; } }); }); });
+  parentsList().forEach(function(p){ questToEquip(p); });
+  S._memV=1;
+}
+var Q_EQUIP={phone:{iphone:"iphone",android:"android"},computer:{windows:"windows",mac:"mac"},tablet:{ipad:"ipad",android:"android"},suite:{bitdefender:"bitdefender-antivirus"}};
+function questToEquip(p){ var ch=false; Object.keys(Q_EQUIP).forEach(function(k2){ pAns(p,k2).forEach(function(v){ var id=Q_EQUIP[k2][v]; if(id && item(id)){ S.use[id]=S.use[id]||{}; if(!S.use[id][p.id]||!S.use[id][p.id].s){ S.use[id][p.id]={s:"utilise"}; ch=true; } } }); }); return ch; }
+var _migrateColors2=migrateColors;
+migrateColors=function(){ _migrateColors2(); migrateMembers(); };
+document.addEventListener("click",function(ev){
+  var t=ev.target.closest?ev.target.closest("[data-act]"):null; if(!t) return; var a=t.dataset.act;
+  var stop=function(){ ev.stopPropagation(); ev.preventDefault(); };
+  if(a==="mem-sel"){ stop(); UI.memSel=t.dataset.kid; if(_kidOnly(t.dataset.kid)) UI.kidSel=t.dataset.kid; render(); }
+  else if(a==="mem-sub"){ stop(); UI.sub=UI.sub||{}; UI.sub.mem=t.dataset.v; render(); }
+  else if(a==="pq-save"){ stop(); var p=curParent(); if(p){ var nm=document.getElementById("p-name"); if(nm&&nm.value.trim()) p.name=nm.value.trim(); p.done=true; questToEquip(p); syncParent(); S.parentDone=true; UI.sub=UI.sub||{}; UI.sub.mem="ecrans"; rerender(); window.scrollTo(0,0); } }
+  else if(a==="panswer"){ setTimeout(function(){ var p=curParent(); if(p && questToEquip(p)) rerender(); },0); }
+  else if(a==="p-edit"){ stop(); UI.memSel=t.dataset.p; UI.pSel=t.dataset.p; UI.sub=UI.sub||{}; UI.sub.mem="questionnaire"; if(location.hash!=="#enfants") location.hash="#enfants"; else render(); window.scrollTo(0,0); }
+  else if(a==="fm-kid"){ UI.memSel=t.dataset.kid; }
+},true);
+/* Mise en place : plus de doublon avec les pages des parents */
+var _viewGuides3=viewGuides;
+viewGuides=function(){
+  var h=_viewGuides3(), i=h.lastIndexOf('<section class="card"><h2>Les comptes de chaque parent</h2>');
+  if(i<0) return h;
+  var ps=parentsList(); return h.slice(0,i)+'<section class="card"><h2>La sécurité des parents</h2><p class="small muted">Chaque parent coche pour lui-même, depuis sa page dans Famille.</p><div class="ptabs">'+ps.map(function(p){ var n=PARENT.filter(function(x){return resolved("parent:"+p.id+":"+x[0]);}).length; return '<button type="button" class="chip pchip" data-act="mem-go" data-p="'+p.id+'"><span class="pav" style="--kc:'+PCOLORS[ps.indexOf(p)%PCOLORS.length]+'">'+esc((p.name||"?").charAt(0).toUpperCase())+'</span>'+esc(p.name)+' · '+n+'/'+PARENT.length+'</button>'; }).join("")+'</div></section>';
+};
+document.addEventListener("click",function(ev){ var t=ev.target.closest?ev.target.closest("[data-act=mem-go]"):null; if(!t) return; ev.stopPropagation(); ev.preventDefault(); UI.memSel=t.dataset.p; UI.sub=UI.sub||{}; UI.sub.mem="securite"; if(location.hash!=="#enfants") location.hash="#enfants"; else render(); window.scrollTo(0,0); },true);
+/* Le bandeau ouvre la page du membre */
+famStrip=function(tab){
+  var mems=allMembers(); if(!mems.length || tab==="enfants") return "";
+  var me=meParent(), sel=null;
+  var chip=function(m){ var p=m.isParent?parentById(m.id):null, mine=me&&me.id===m.id;
+    return '<button type="button" class="fm" data-act="mem-sel-go" data-kid="'+esc(m.id)+'"'+(sel===m.id?' aria-current="true"':'')+' title="Voir '+esc(m.name)+'">'+avatar(m)+'<span><b>'+esc(m.name)+'</b><i>'+(m.isParent?(mine?'<span class="me">vous</span> · ':'')+(p&&!p.done?'parent · à remplir':'parent'):ageOf(m)+' ans')+'</i></span></button>'; };
+  var ks=S.kids.map(chip).join(""), ps=parentsList().map(parentMember).map(chip).join("");
+  return '<div class="famstrip" role="group" aria-label="Les membres de la famille"><span class="fam-l">'+(S.family?esc(S.family):'La famille')+'</span>'+(ks?'<div class="fm-g"><span class="fm-k">Enfants</span>'+ks+'</div>':'')+(ps?'<div class="fm-g"><span class="fm-k">Parents</span>'+ps+'</div>':'')+'</div>';
+};
+document.addEventListener("click",function(ev){ var t=ev.target.closest?ev.target.closest("[data-act=mem-sel-go]"):null; if(!t) return; ev.stopPropagation(); ev.preventDefault(); UI.memSel=t.dataset.kid; if(_kidOnly(t.dataset.kid)) UI.kidSel=t.dataset.kid; if(location.hash!=="#enfants") location.hash="#enfants"; else render(); window.scrollTo(0,0); },true);
+/* Menu */
+TABS.length=0; [["accueil","Accueil"],["enfants","Famille"],["bibliotheque","Apps"],["guides","Conseils"],["famille","Ensemble"]].forEach(function(t){TABS.push(t);});
+TAB_ICON.bibliotheque="phone"; TAB_ICON.famille="chat";
+ALIAS.membres=["enfants"]; ALIAS.catalogue=["bibliotheque"]; ALIAS.ensemble=["famille"];
 
 var rendering=false;
 function render(){
